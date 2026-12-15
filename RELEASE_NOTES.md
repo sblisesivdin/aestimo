@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Protect automatic default-project creation from incomplete writes and stage
+  console logs and quantum-well traceability JSON before replacing existing files.
 - Write GUI project and user-database JSON through temporary files and atomic
   replacement; remove incomplete bundled presets after failed copies.
 - Narrow exception handling during JSON numeric conversion and GUI quantum-region

@@ -101,7 +101,9 @@ project that depends on modified material parameters.
 
 Project and user-database JSON files are read and written as UTF-8. Automatic
 creation of `untitled_project.json` preserves an existing file; use **Save
-Project** when you explicitly want to replace a saved project.
+Project** when you explicitly want to replace a saved project. Failed automatic
+saves remove incomplete newly created files. Explicit JSON and console-log saves
+protect existing files from incomplete replacements.
 
 ## Installed presets and references
 

@@ -45,7 +45,7 @@ import tkinter.messagebox
 import tkinter.filedialog
 from aeslibs.validation_policy import reviewed_status, reference_status, UNVERIFIED_REFERENCE
 from aeslibs.gui_resources import prepare_gui_examples, resolve_gui_reference
-from aeslibs.file_io import write_json_atomically
+from aeslibs.file_io import create_json_if_absent, write_json_atomically, write_text_atomically
 import customtkinter
 import json
 import types
@@ -987,8 +987,7 @@ class AestimoGUI(customtkinter.CTk):
         )
         if file_path:
             try:
-                with open(file_path, "w", encoding="utf-8") as f:
-                    f.write(self.console_text.get("1.0", "end"))
+                write_text_atomically(file_path, self.console_text.get("1.0", "end"))
                 if hasattr(self, 'status_label'):
                     self.status_label.configure(text=f"Console saved: {os.path.basename(file_path)}", text_color="#2ECC71")
             except Exception as e:
@@ -3246,8 +3245,8 @@ class AestimoGUI(customtkinter.CTk):
         val_report = qw_val.generate_qw_validation_report_markdown(record, [], output_path=os.path.join(output_dir, "validation_report.md"))
 
         # Save traceability record
-        with open(os.path.join(output_dir, "traceability_record.json"), "w", encoding="utf-8") as f:
-            json.dump(record.to_dict(), f, indent=2)
+        write_json_atomically(os.path.join(output_dir, "traceability_record.json"),
+                              record.to_dict(), indent=2)
 
         # Compute Figures of Merit for Metrics Panel
         e1_val = float(qw_res.electron_energies[0]) if len(qw_res.electron_energies) > 0 else 0.0
@@ -3840,8 +3839,7 @@ class AestimoGUI(customtkinter.CTk):
             if os.path.exists(default_project_path):
                 return
             config = self.get_current_configuration()
-            with open(default_project_path, "x", encoding="utf-8") as f:
-                json.dump(config, f, indent=4)
+            create_json_if_absent(default_project_path, config)
         except FileExistsError:
             # Another launch may have created the file after the existence check.
             return

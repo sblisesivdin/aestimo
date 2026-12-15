@@ -45,6 +45,38 @@ class GUIProjectFilesTests(unittest.TestCase):
             AestimoGUI.auto_save_default_project(app)
             self.assertEqual(json.loads(project.read_text()), {'other_launch': True})
 
+    def test_failed_default_project_serialization_leaves_no_file(self):
+        with TemporaryDirectory() as directory:
+            app = SimpleNamespace(examples_dir=directory,
+                                  get_current_configuration=lambda: {'invalid': object()})
+            with patch('builtins.print'):
+                AestimoGUI.auto_save_default_project(app)
+            self.assertFalse((Path(directory) / 'untitled_project.json').exists())
+
+    def test_failed_default_project_write_removes_partial_file(self):
+        with TemporaryDirectory() as directory:
+            app = SimpleNamespace(examples_dir=directory,
+                                  get_current_configuration=lambda: {'ready': True})
+            with patch('aeslibs.file_io.os.fsync', side_effect=OSError('disk full')), \
+                    patch('builtins.print'):
+                AestimoGUI.auto_save_default_project(app)
+            self.assertFalse((Path(directory) / 'untitled_project.json').exists())
+
+    def test_failed_console_log_save_preserves_existing_file(self):
+        with TemporaryDirectory() as directory:
+            logfile = Path(directory) / 'console.log'
+            logfile.write_text('old log', encoding='utf-8')
+            app = SimpleNamespace(examples_dir=directory, project_name='project',
+                                  console_text=Mock(), status_label=Mock())
+            app.console_text.get.return_value = 'new log'
+            with patch('tkinter.filedialog.asksaveasfilename', return_value=str(logfile)), \
+                    patch('aeslibs.file_io.os.replace', side_effect=OSError('disk full')), \
+                    patch('tkinter.messagebox.showerror') as error:
+                AestimoGUI.save_console_log(app)
+            self.assertEqual(logfile.read_text(encoding='utf-8'), 'old log')
+            error.assert_called_once()
+            self.assertFalse(list(Path(directory).glob('*.tmp')))
+
     def test_failed_project_save_does_not_truncate_existing_file(self):
         with TemporaryDirectory() as directory:
             project = Path(directory) / 'project.json'
