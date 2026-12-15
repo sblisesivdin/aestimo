@@ -43,7 +43,7 @@ to choose a different workspace root. A checkout uses its own `examples/`.
 
 ## Documentation
 
-Read the [Aestimo documentation](https://aestimo.readthedocs.io/)
+Visit the [official Aestimo website and documentation](https://aestimo.readthedocs.io/en/latest/)
 for installation, calculations and project information. The guide source is
 maintained in `docs/`.
 

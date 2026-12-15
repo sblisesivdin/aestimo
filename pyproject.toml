@@ -45,8 +45,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://www.aestimosolver.org"
-Documentation = "https://aestimo.readthedocs.io/"
+Homepage = "https://aestimo.readthedocs.io/en/latest/"
+Documentation = "https://aestimo.readthedocs.io/en/latest/"
 Repository = "https://github.com/sblisesivdin/aestimo"
 Issues = "https://github.com/sblisesivdin/aestimo/issues"
 

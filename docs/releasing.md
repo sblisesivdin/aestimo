@@ -29,6 +29,8 @@ pull request. For future releases, use the reviewed commit in this repository
 as the source for the tag, distributions and documentation. The existing
 published 4.0.0 artifacts and tag remain unchanged. Check the Read the Docs
 repository integration and any PyPI publishing configuration after the transfer.
+Read the Docs is the sole official project website; the former standalone
+domain is no longer in use.
 
 ## Scope
 
@@ -53,7 +55,7 @@ upstream source, with the fork synchronized to it.
    commands in the release record; do not equate passing tests with experimental
    validation.
 5. Finalize `RELEASE_NOTES.md` and record known numerical and platform limitations.
-6. Verify the latest hosted build at https://aestimo.readthedocs.io/ matches the
+6. Verify the latest hosted build at https://aestimo.readthedocs.io/en/latest/ matches the
    final release source, including the banner, navigation and release notes.
 7. Confirm access to the existing PyPI `aestimo` project and the chosen upload
    route. The GitHub app connection does not establish PyPI publishing access.
@@ -121,7 +123,7 @@ replacing release artifacts.
 - PRs #63 and #64 were merged upstream. Documentation/packaging and all four
   runtime compatibility jobs passed on merge commit
   `6c58c73d8bfec09e296793ffbc68fa2df2c1c8bf`.
-- The project owner confirmed https://aestimo.readthedocs.io/ as the documentation
+- The project owner confirmed https://aestimo.readthedocs.io/en/latest/ as the documentation
   address. README and package metadata link to it; the source-installation
   instructions now use the upstream repository.
 
