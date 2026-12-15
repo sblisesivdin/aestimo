@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused imports from standalone examples, benchmark scripts and
+  tests, and an unreachable Bernoulli return without altering solver paths.
 - Guard invalid Bernoulli selector values and make the optional drift-diffusion
   result path explicit, without changing results for supported inputs.
 - Replace the unparseable legacy reverse-transport draft with a fail-fast

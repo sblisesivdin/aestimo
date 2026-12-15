@@ -17,17 +17,14 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aeslibs.characterize_laser import (
     calculate_cavity_optical_losses,
-    calculate_threshold_gain_and_carrier_density,
     solve_laser_rate_equations_steady_state,
     extract_laser_figures_of_merit,
     generate_laser_fp_spectrum,
     compute_laser_temperature_series,
-    HC_EV_NM,
 )
 from aeslibs.laser_validation import (
     load_laser_experimental_csv,
     compute_laser_error_metrics,
-    plot_standardized_laser_suite,
     generate_laser_validation_report_markdown,
     LaserTraceabilityRecord,
 )

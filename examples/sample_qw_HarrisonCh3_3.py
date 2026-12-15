@@ -101,7 +101,6 @@ material =[[ 15.0, 'AlGaAs', 0.2, 0.0, 'n'],
 
 if __name__=="__main__":
     import matplotlib.pyplot as pl
-    import numpy as np
     #import config
     import aestimo
     import database

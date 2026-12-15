@@ -17,7 +17,6 @@ import os
 import sys
 import time
 import json
-import queue
 import threading
 import tracemalloc
 import numpy as np
@@ -31,9 +30,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from aestimo_gui import AestimoGUI, QueueStream
+from aestimo_gui import AestimoGUI
 import aeslibs.structure_diagram as sd
-import aestimo
 
 
 class StressTestLogger:

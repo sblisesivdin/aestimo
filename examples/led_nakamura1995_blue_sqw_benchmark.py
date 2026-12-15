@@ -10,7 +10,6 @@ and outputs standardized figures and validation reports.
 """
 
 from __future__ import annotations
-import os
 import sys
 import json
 from pathlib import Path
@@ -22,8 +21,6 @@ sys.path.insert(0, str(REPO_ROOT))
 
 import aestimo
 from aeslibs.characterize_led import (
-    calculate_led_recombination_profile,
-    compute_integrated_led_efficiencies,
     generate_electroluminescence_spectrum,
     analyze_led_iv_curve,
     compute_led_efficiency_droop_curve,

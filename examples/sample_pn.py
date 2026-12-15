@@ -71,7 +71,7 @@ surface=np.zeros(2)
 from os import path
 if __name__ == "__main__": #this code allows you to run the input file directly
     input_obj = vars()
-    import sys, os
+    import sys
     repo_root = path.abspath(path.join(path.dirname(__file__), '..'))
     if repo_root not in sys.path:
         sys.path.insert(0, repo_root)

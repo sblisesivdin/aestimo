@@ -6,14 +6,12 @@ and validates quantitative agreement against experimental I-V and EL spectrum da
 """
 
 from __future__ import annotations
-import os
 import sys
 import json
 from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg', force=True)
-import matplotlib.pyplot as plt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))

@@ -11,7 +11,6 @@ and exports standardized 6-panel figures and Markdown validation reports.
 """
 
 from __future__ import annotations
-import os
 import sys
 import json
 from pathlib import Path
@@ -29,7 +28,6 @@ from aeslibs.characterize_laser import (
     extract_laser_figures_of_merit,
     generate_laser_fp_spectrum,
     compute_laser_temperature_series,
-    HC_EV_NM,
 )
 from aeslibs.laser_validation import (
     load_laser_experimental_csv,

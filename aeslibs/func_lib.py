@@ -329,7 +329,6 @@ def Ubern(x):
          bp=1/fp
          bn=1/fn
        return [bp,bn]    
-    return [bp,bn]
 
 
 def Uscharfettergummel(nodes,n_max,elements,Nelements,acoeff,bcoeff,v):
