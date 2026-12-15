@@ -164,4 +164,4 @@ Changes include:
 The project began in early 2012. Its website moved from the Bitbucket wiki to
 a separate domain in 2013, and the code/issue management moved to GitHub in 2017.
 The historical elementary solver is now the separate
-[Aestimo EDU project](https://github.com/aestimosolver/aestimo-edu).
+[Aestimo EDU project](https://github.com/sblisesivdin/aestimo-edu).

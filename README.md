@@ -68,9 +68,11 @@ and passing regression tests do not independently certify experimental accuracy.
 
 ## Support and license
 
-Report bugs or ask questions through [GitHub issues](https://github.com/aestimosolver/aestimo/issues).
+The canonical source repository is [sblisesivdin/aestimo](https://github.com/sblisesivdin/aestimo).
+
+Report bugs or ask questions through [GitHub issues](https://github.com/sblisesivdin/aestimo/issues).
 
 Aestimo is distributed under the GNU GPL v3 or later; see [COPYING.md](COPYING.md).
 The project was initiated by Sefer Bora Lisesivdin, with major contributions
 from Robert J. Steed, Hamza Hebal and other
-[contributors](https://github.com/aestimosolver/aestimo/graphs/contributors).
+[contributors](https://github.com/sblisesivdin/aestimo/graphs/contributors).

@@ -54,7 +54,7 @@ See [Publications](publications.md) for research using or citing Aestimo.
 ## License and documentation credits
 
 Aestimo's source code is licensed under the GNU GPL v3 or later; see
-[COPYING.md](https://github.com/aestimosolver/aestimo/blob/master/COPYING.md).
+[COPYING.md](https://github.com/sblisesivdin/aestimo/blob/master/COPYING.md).
 The documentation retains the manual's **Copyright (C) 2013–2020 Aestimo group**
 notice and its [GNU Free Documentation License 1.3](https://www.gnu.org/licenses/fdl-1.3.html)
 reuse terms. Contributor credits are listed in [Authors](authors.md).

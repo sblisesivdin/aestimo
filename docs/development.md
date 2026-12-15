@@ -10,9 +10,13 @@ statements; the desktop interface offers JSON projects for the same broader
 simulation work.
 
 Contributions to the solver, material database, examples, tutorials and
-interface are welcome. The [source and issue tracker](https://github.com/aestimosolver/aestimo)
+interface are welcome. The [source and issue tracker](https://github.com/sblisesivdin/aestimo)
 are hosted on GitHub. Development discussion takes place on the
 [Aestimo development group](https://groups.google.com/g/aestimo-devel).
+
+Maintainers may commit routine changes directly to `master` after appropriate
+checks. External contributions continue to use pull requests. Both direct
+commits and pull requests are covered by the applicable CI workflows.
 
 ## Contribute a change
 
@@ -22,7 +26,7 @@ are hosted on GitHub. Development discussion takes place on the
    and update examples or documentation where needed.
 3. Run the relevant checks. For solver changes, compare representative numerical
    outputs and include the physical assumptions, units and convergence evidence.
-4. Submit a pull request to `aestimosolver/aestimo`, including the commands used
+4. Submit a pull request to `sblisesivdin/aestimo`, including the commands used
    to verify it. Documentation corrections can be small standalone contributions.
 
 ## Set up a checkout
@@ -31,10 +35,19 @@ Clone your fork or the upstream repository, then install it in an activated
 virtual environment:
 
 ```bash
-git clone https://github.com/aestimosolver/aestimo.git
+git clone https://github.com/sblisesivdin/aestimo.git
 cd aestimo
 python -m pip install -e .
 ```
+
+For an existing checkout of the transferred upstream repository, update its
+remote if it still uses the previous address:
+
+```bash
+git remote set-url origin https://github.com/sblisesivdin/aestimo.git
+```
+
+If `origin` points to your own fork, update the `upstream` remote instead.
 
 See [Installation](installation.md) for Python and desktop requirements.
 Editable installation uses the checkout's code. Package metadata, dependencies,
@@ -89,7 +102,7 @@ python -m twine check dist/*
 Install the resulting wheel in a fresh environment outside the checkout and
 run `python tools/check_release_install.py --source .` with that environment's
 interpreter. A local build does not upload the package or create a release.
-The [release checklist and publication record](https://github.com/aestimosolver/aestimo/blob/master/docs/releasing.md)
+The [release checklist and publication record](https://github.com/sblisesivdin/aestimo/blob/master/docs/releasing.md)
 describe the publication procedure and the completed 4.0.0 release.
 
 ## Background reading

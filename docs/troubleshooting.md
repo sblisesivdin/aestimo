@@ -70,4 +70,4 @@ with the bundled preset when reproducing a result from another version.
 
 Include the Aestimo version or commit, Python/platform, command, input,
 material edits and the relevant log excerpt in a
-[GitHub issue](https://github.com/aestimosolver/aestimo/issues).
+[GitHub issue](https://github.com/sblisesivdin/aestimo/issues).

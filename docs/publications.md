@@ -3,7 +3,7 @@
 Selected publications using Aestimo or citing its reference paper.
 For the project citation, see {ref}`Citing Aestimo <citing-aestimo>`.
 To suggest an addition or correction, provide the paper's DOI through a
-[GitHub issue](https://github.com/aestimosolver/aestimo/issues).
+[GitHub issue](https://github.com/sblisesivdin/aestimo/issues).
 
 ## 2026
 

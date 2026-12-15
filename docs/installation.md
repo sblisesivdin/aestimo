@@ -58,7 +58,7 @@ To install the 4.0.0 release directly from the main Aestimo repository:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install "git+https://github.com/aestimosolver/aestimo.git@v4.0.0"
+python -m pip install "git+https://github.com/sblisesivdin/aestimo.git@v4.0.0"
 ```
 
 This command requires Git. Alternatively, download and extract the tagged release,

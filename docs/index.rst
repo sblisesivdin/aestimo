@@ -40,8 +40,8 @@ electrostatic properties along a semiconductor structure's growth direction.
 Read :doc:`about` and :doc:`models` for its scope and available methods.
 
 The project is developed by the :doc:`authors` and distributed under the
-GNU GPL v3 or later. Visit the `source repository <https://github.com/aestimosolver/aestimo>`_,
-report problems through `GitHub issues <https://github.com/aestimosolver/aestimo/issues>`_
+GNU GPL v3 or later. Visit the `source repository <https://github.com/sblisesivdin/aestimo>`_,
+report problems through `GitHub issues <https://github.com/sblisesivdin/aestimo/issues>`_
 or see :doc:`development` to contribute.
 
 Citing Aestimo

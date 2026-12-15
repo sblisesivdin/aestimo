@@ -5,10 +5,10 @@
 Aestimo 4.0.0 was published on October 20, 2026:
 
 - Source commit: `62ded8c5308a749dbdb5277f517b51dda10d402f`.
-- [GitHub release and tag](https://github.com/aestimosolver/aestimo/releases/tag/v4.0.0).
+- [GitHub release and tag](https://github.com/sblisesivdin/aestimo/releases/tag/v4.0.0).
 - [PyPI release](https://pypi.org/project/aestimo/4.0.0/), containing
   `aestimo-4.0.0-py3-none-any.whl` and `aestimo-4.0.0.tar.gz`.
-- All jobs in the [final source compatibility run](https://github.com/aestimosolver/aestimo/actions/runs/39430673632)
+- All jobs in the [final source compatibility run](https://github.com/sblisesivdin/aestimo/actions/runs/39430673632)
   passed. Linux jobs ran 98 regressions; Windows coverage used the installed-package
   smoke check. Python 3.9 uses Ubuntu 24.04 because setup-python has no Python 3.9
   build for Ubuntu 26.04.
@@ -17,7 +17,18 @@ Aestimo 4.0.0 was published on October 20, 2026:
   installed-package checks in a fresh environment using `aestimo==4.0.0` from PyPI.
   All checks passed.
 
-The sections below retain the preparation scope, checklist and earlier evidence.
+The sections below retain the preparation scope, checklist and earlier evidence
+from the 4.0.0 release.
+
+## Repository migration and subsequent releases
+
+The original upstream repository has been transferred to
+[sblisesivdin/aestimo](https://github.com/sblisesivdin/aestimo). Maintainers
+may commit directly to `master`; external contributions may still arrive by
+pull request. For future releases, use the reviewed commit in this repository
+as the source for the tag, distributions and documentation. The existing
+published 4.0.0 artifacts and tag remain unchanged. Check the Read the Docs
+repository integration and any PyPI publishing configuration after the transfer.
 
 ## Scope
 
@@ -102,8 +113,9 @@ replacing release artifacts.
   check on Linux/Python 3.9, 3.12 and 3.13 and Windows/Python 3.12. Each Linux
   job also runs all 94 example regressions. Windows coverage is limited to the
   smoke check; no job opens a live GUI window.
-- The [compatibility run for commit e8c65f0](https://github.com/sblisesivdin/aestimo/actions/runs/38251470347)
-  records these release-preparation results. The workflow publishes no artifacts
+- Compatibility run `38251470347` for commit `e8c65f0` on the former personal
+  fork recorded these release-preparation results. Its URL no longer resolves
+  in the transferred repository. The workflow publishes no artifacts
   to PyPI and creates no release or tag.
 
 - PRs #63 and #64 were merged upstream. Documentation/packaging and all four

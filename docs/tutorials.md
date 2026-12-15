@@ -18,6 +18,6 @@ documentation builds.
 | Tutorial 3 | Parabolic potential structures | {download}`Notebook 3 <../tutorials/Aestimo_tutorial3.ipynb>` |
 | Tutorial 4 | Optical intersubband transitions | {download}`Notebook 4 <../tutorials/Aestimo_tutorial4.ipynb>` |
 
-The [source notebook directory](https://github.com/aestimosolver/aestimo/tree/master/tutorials)
+The [source notebook directory](https://github.com/sblisesivdin/aestimo/tree/master/tutorials)
 also provides GitHub previews. Local notebook use requires a Jupyter installation;
 it is not a runtime dependency of the simulator.

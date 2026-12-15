@@ -1,11 +1,12 @@
 # Original website and documentation migration
 
 This user guide is based on the original
-[Aestimo website repository](https://github.com/aestimosolver/aestimosolver.github.io),
+[Aestimo website repository](https://github.com/aestimosolver/oldwebsite),
 with technical instructions checked against the 4.0.0 preparation source.
 
 Source revision: `8274c65f188c3d630acada352d47f9a92fa5ada7` on `gh-pages`.
-The old site remains unchanged by this migration.
+The old site remains unchanged by this migration. Its historical source is
+now available in the `aestimosolver/oldwebsite` repository.
 
 | Original page | Destination / treatment |
 | --- | --- |
@@ -39,10 +40,10 @@ The old site remains unchanged by this migration.
 
 Original manual notice: **Copyright (C) 2013–2020 Aestimo group**.
 The site's manual declares reuse under the **GNU Free Documentation License 1.3**;
-see the [original notice](https://github.com/aestimosolver/aestimosolver.github.io/blob/8274c65f188c3d630acada352d47f9a92fa5ada7/documentation.md)
+see the [original notice](https://github.com/aestimosolver/oldwebsite/blob/8274c65f188c3d630acada352d47f9a92fa5ada7/documentation.md)
 and the [license text](https://www.gnu.org/licenses/fdl-1.3.html).
 The simulator code remains GNU GPL v3 or later, as stated in its
-[license](https://github.com/aestimosolver/aestimo/blob/master/COPYING.md).
+[license](https://github.com/sblisesivdin/aestimo/blob/master/COPYING.md).
 
 Project and contributor attribution is retained. Historical bibliography and
 release records describe their original periods; current instructions have been
