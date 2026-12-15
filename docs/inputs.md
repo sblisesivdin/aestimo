@@ -2,6 +2,10 @@
 
 ## Python inputs
 
+**Security:** Python input files run as ordinary Python code with the same
+operating-system permissions as Aestimo. Only run Python inputs from sources
+you trust. The input loader does not sandbox their execution.
+
 Input files are executable Python scripts: assignments and expressions run in
 order, so define a value before using it. Comments start with `#`; parameter
 names and string values are case sensitive. Values can be scalars, lists,

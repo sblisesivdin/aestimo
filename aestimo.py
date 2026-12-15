@@ -5358,8 +5358,10 @@ def main(argv=None):
                     # Ensure numeric types for critical params
                     for attr in ['vmin', 'vmax', 'G_optical', 'alpha']:
                         if hasattr(self, attr):
-                            try: setattr(self, attr, float(getattr(self, attr)))
-                            except: pass
+                            try:
+                                setattr(self, attr, float(getattr(self, attr)))
+                            except (TypeError, ValueError, OverflowError):
+                                pass
 
             with open(inputFile, 'r', encoding='utf-8') as f:
                 data = json.load(f)

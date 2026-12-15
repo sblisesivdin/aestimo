@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Narrow exception handling during JSON numeric conversion and GUI quantum-region
+  parsing so unexpected process-level exceptions are not silently swallowed.
+- Document the trust boundary for executable Python input files.
 - Increase the Mode 10 default absolute current-conservation tolerance from
   `1e-8` to `1e-5` mA/cm² to accommodate near-equilibrium numerical noise.
   The relative tolerance remains `1e-3`, and both residual and current

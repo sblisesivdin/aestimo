@@ -4442,7 +4442,7 @@ class AestimoGUI(customtkinter.CTk):
                         Quantum_Regions_boundary = np.array(json.loads(qr_b_str))
                     else:
                         Quantum_Regions_boundary = np.array(qr_b_str)
-                except:
+                except (TypeError, ValueError):
                     Quantum_Regions_boundary = np.zeros((1,2))
                 
                 # Series Resistance Handling
