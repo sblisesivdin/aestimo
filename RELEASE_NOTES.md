@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Replace the unparseable legacy reverse-transport draft with a fail-fast
+  compatibility entry point; it no longer risks presenting fabricated zero-current
+  plots as solver output. The implemented study remains in
+  `run_reverse_transport_validation.py`.
 - Validate user database JSON section types before modifying in-memory material
   tables, preventing partial imports when a later section is malformed.
 - Protect automatic default-project creation from incomplete writes and stage
