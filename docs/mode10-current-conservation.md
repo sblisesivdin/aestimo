@@ -8,7 +8,13 @@ and total-current conservation over **all mesh edges**:
 `max(Jtotal) - min(Jtotal) <= dd_current_atol + dd_current_rtol * abs(median_current)`
 
 The median uses the existing interior 20–80% interval. Defaults are
-`dd_current_atol = 1e-8` mA/cm² and `dd_current_rtol = 1e-3` (dimensionless).
+`dd_current_atol = 1e-5` mA/cm² and `dd_current_rtol = 1e-3` (dimensionless).
+The absolute default was increased from 1e-8 after Dr. Fellipe Peternella
+reported a near-equilibrium conservation failure in an InP/InGaAsP laser
+calculation despite very small equation residuals. He reported that the
+larger tolerance allowed the voltage sweep to complete. Users can still
+explicitly select a stricter absolute tolerance when low-current accuracy
+requires it. The conservation guard and residual criterion remain active.
 The absolute tolerance must be positive and finite; the relative tolerance
 must be finite and non-negative. These are provisional numerical defaults,
 not measurement uncertainty or universal physical acceptance thresholds.
@@ -44,7 +50,12 @@ Windows. No desktop/platform equivalence is claimed. Conservation still gates
 acceptance on platforms where extra precision is unavailable; a case can fail
 rather than export an inaccurate result.
 
-## Reproduced cases
+## Historical 4.0.0 reproduced cases
+
+The results below use the original absolute tolerance of 1e-8 mA/cm²
+(except the explicitly stricter cases). The audit script intentionally
+retains those settings for reproducibility; these results are not a new
+validation of the relaxed default or of the reported laser structure.
 
 ```bash
 MPLBACKEND=Agg python examples/mode10_mesh_audit.py --output docs/mode10-current-audit.json
@@ -52,7 +63,7 @@ MPLBACKEND=Agg python examples/mode10_mesh_audit.py --output docs/mode10-current
 
 The earlier `mode10-mesh-audit.json` is retained as historical evidence from
 commit `4d3bf8d`, before the conservation guard and precision changes.
-The new JSON contains nine cases with default conservation controls (three
+The recorded JSON contains nine cases with the 4.0.0 conservation defaults (three
 meshes × three residual tolerances), plus three stricter absolute-tolerance
 cases. Every solver run uses a temporary output directory.
 
@@ -85,14 +96,14 @@ platform checks, physical acceptance criteria, heterogeneous devices and
 illumination remain pending.
 
 The unmodified `sample_pn.py` preset also completes all 41 biases through
-0.8 V with the new default guards and its original 25-update budget. Its last
+0.8 V with the 4.0.0 default guards and its original 25-update budget. Its last
 residual is 8.95e-6; total-current span is 5.92 mA/cm² against a relative-plus-
 absolute allowance of about 1209.84 mA/cm². This is numerical acceptance only,
 not validation of the large predicted high-bias current or of device physics.
 
 ## Tests
 
-The example unittest suite has 77 passing tests. New regressions check zero
+The original 4.0.0 audit recorded 77 passing example unittests. New regressions check zero
 equilibrium flux across large carrier contrasts, retention of tiny potential
 fluxes, agreement with the direct SG expression away from equilibrium,
 rejection of residual-accepted but nonconserved states, and invalid current

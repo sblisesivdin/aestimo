@@ -223,6 +223,28 @@ class TestNewtonSolver(unittest.TestCase):
         with self.assertRaises(NewtonConvergenceError):
             solver.require_convergence(ok, fi, n, p, 0.)
 
+    def test_near_equilibrium_current_span_uses_relaxed_default(self):
+        # Reproduce the reported acceptance criterion, not the full laser device.
+        for atol, expected in [(None, True), (1e-8, False), (1e-5, True)]:
+            with self.subTest(atol=atol):
+                solver, fi, n, p = device_solver()
+                if atol is not None:
+                    solver.model.dd_current_atol = atol
+
+                def reported_current(*args):
+                    solver.last_Jtot = 1.9e-5
+                    solver.Jtot = solver.last_Jtot + np.linspace(
+                        -3.4e-7, 3.4e-7, len(fi) - 1)
+
+                with patch.object(solver, 'compute_currents',
+                                  side_effect=reported_current):
+                    *_, ok = solver.solve_step(fi, n, p, max_iter=0, tol=1e-10)
+                self.assertEqual(ok, expected)
+                self.assertEqual(solver.last_diagnostics['current_conserved'], expected)
+                self.assertAlmostEqual(
+                    solver.last_diagnostics['current_limit_mA_cm2'],
+                    (1e-5 if atol is None else atol) + 1.9e-8, places=14)
+
     def test_invalid_current_conservation_controls_are_rejected(self):
         for name, values in [('dd_current_atol', [0., -1., np.nan, np.inf]),
                              ('dd_current_rtol', [-1., np.nan, np.inf])]:
@@ -265,6 +287,8 @@ class TestMode10Workflow(unittest.TestCase):
 
     def test_real_small_bias_sweep_exports_finite_accepted_steps(self):
         _, model, _, _ = self.aestimo.run_aestimo(self.input, drawFigures=False, show=False)
+        self.assertEqual(model.dd_current_atol, 1e-5)
+        self.assertEqual(model.dd_current_rtol, 1e-3)
         data = np.loadtxt(self.output / 'av_curr.dat')
         np.testing.assert_allclose(data[:, 0], [0., 0.001])
         self.assertTrue(np.all(np.isfinite(data)))

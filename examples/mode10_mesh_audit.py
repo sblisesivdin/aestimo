@@ -16,6 +16,7 @@ from aeslibs.newton_raphson import CoupledNewtonSolver, NewtonConvergenceError
 
 
 def run_case(spacing_nm, tolerance, max_voltage=0.4, current_atol=1e-8):
+    # Keep the original 4.0.0 audit tolerance for reproducibility.
     cfg = {k: v for k, v in runpy.run_path(str(ROOT / 'examples/sample_pn.py')).items()
            if not k.startswith('__')}
     nodes = int(2000 / spacing_nm + 0.5)

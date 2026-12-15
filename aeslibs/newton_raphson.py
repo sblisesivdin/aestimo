@@ -257,7 +257,9 @@ class CoupledNewtonSolver:
             raise ValueError('max_iter must be a non-negative integer')
         if not np.isfinite(tol) or tol <= 0:
             raise ValueError('tol must be finite and positive')
-        current_atol = getattr(self.model, 'dd_current_atol', 1e-8)
+        # Thanks to Dr. Fellipe Peternella for suggesting a larger absolute
+        # tolerance to accommodate numerical noise near equilibrium.
+        current_atol = getattr(self.model, 'dd_current_atol', 1e-5)
         current_rtol = getattr(self.model, 'dd_current_rtol', 1e-3)
         if not np.isfinite(current_atol) or current_atol <= 0:
             raise ValueError('dd_current_atol must be finite and positive (mA/cm^2)')

@@ -94,7 +94,9 @@ output settings. Input attributes also provide controls for some device solvers;
 not every control is read from the same location.
 
 For Mode 10, `dd_residual_tolerance`, `dd_current_atol` and `dd_current_rtol`
-control residual and spatial total-current acceptance. Read the
+control residual and spatial total-current acceptance. The current absolute
+and relative defaults are `1e-5` mA/cm² and `1e-3`, respectively. A stricter
+absolute tolerance can be set explicitly in the input. Read the
 [current-conservation audit](mode10-current-conservation.md) before changing
 these settings. Tightening a tolerance can cause a calculation to fail rather
 than establish mesh convergence.

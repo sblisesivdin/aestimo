@@ -8,6 +8,12 @@ The [GitHub contribution history](https://github.com/sblisesivdin/aestimo/graphs
 records contributions to the source code. Release-specific credits are listed
 below.
 
+## Contributions after 4.0.0
+
+We thank Dr. Fellipe Peternella for reporting the near-equilibrium Mode 10
+current-conservation tolerance issue and suggesting the revised absolute
+tolerance.
+
 ## Contributions since 3.0
 
 The following people contributed commits included in the development of 4.0,

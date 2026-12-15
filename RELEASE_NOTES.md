@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased
+
+- Increase the Mode 10 default absolute current-conservation tolerance from
+  `1e-8` to `1e-5` mA/cm² to accommodate near-equilibrium numerical noise.
+  The relative tolerance remains `1e-3`, and both residual and current
+  conservation checks remain required. Thanks to Dr. Fellipe Peternella for
+  reporting the issue and suggesting the correction.
+
 ## v.4.0.0 (October 20, 2026)
 
 - Add the desktop GUI and device project workflows, including quantum-well, diode, solar-cell, LED and laser presets.
