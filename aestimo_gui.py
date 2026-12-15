@@ -2135,7 +2135,6 @@ class AestimoGUI(customtkinter.CTk):
         Returns: (figures, figure_titles, metrics, val_fig, val_report)
         """
         import numpy as np
-        import json
         from matplotlib.figure import Figure
         from aeslibs.characterize_led import (
             analyze_led_iv_curve,
@@ -2532,7 +2531,6 @@ class AestimoGUI(customtkinter.CTk):
         Returns: (figures, figure_titles, metrics, val_fig, val_report)
         """
         import numpy as np
-        import json
         from matplotlib.figure import Figure
         from aeslibs.characterize_laser import (
             calculate_cavity_optical_losses,
@@ -2926,7 +2924,6 @@ class AestimoGUI(customtkinter.CTk):
         Returns: (figures, figure_titles, metrics, val_fig, val_report)
         """
         import os
-        import json
         import numpy as np
         import matplotlib
         matplotlib.use('Agg', force=True)
@@ -3903,7 +3900,6 @@ class AestimoGUI(customtkinter.CTk):
             matplotlib.use('Agg', force=True)
             import matplotlib.pyplot as plt
             from matplotlib.figure import Figure
-            import aestimo
             from aeslibs.experimental_validation import (
                 load_experimental_data, load_current_from_avcurr,
                 compute_error_metrics, generate_validation_report,
@@ -4135,7 +4131,6 @@ class AestimoGUI(customtkinter.CTk):
             import matplotlib
             matplotlib.use('Agg', force=True)
             import matplotlib.pyplot as plt
-            import aestimo
             
             output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
             if not os.path.isdir(output_dir):
@@ -4227,7 +4222,6 @@ class AestimoGUI(customtkinter.CTk):
             import matplotlib
             matplotlib.use('Agg', force=True)
             import matplotlib.pyplot as plt
-            import aestimo
             
             output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
             if not os.path.isdir(output_dir):
@@ -4318,7 +4312,6 @@ class AestimoGUI(customtkinter.CTk):
         try:
             import matplotlib
             matplotlib.use('Agg', force=True)
-            import aestimo
             
             output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
             if not os.path.isdir(output_dir):
@@ -4353,7 +4346,6 @@ class AestimoGUI(customtkinter.CTk):
             import matplotlib.pyplot as plt
             
             # Set output directory based on project name
-            import aestimo
             output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
             if not os.path.isdir(output_dir):
                 os.makedirs(output_dir, exist_ok=True)
@@ -4760,7 +4752,6 @@ class AestimoGUI(customtkinter.CTk):
                 
             if is_laser and not is_study_data and not is_laser_data:
                 print("DEBUG: Standard Laser Run. Building publication laser figures and metrics.")
-                import aestimo
                 output_dir = getattr(aestimo, 'output_directory', os.path.join(self.examples_dir, self.project_name + "_output"))
                 if not os.path.isdir(output_dir):
                     output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
@@ -4774,7 +4765,6 @@ class AestimoGUI(customtkinter.CTk):
                     metrics_to_show = laser_metrics
             elif is_led and not is_study_data and not is_led_data:
                 print("DEBUG: Standard LED Run. Building publication LED figures and metrics.")
-                import aestimo
                 output_dir = getattr(aestimo, 'output_directory', os.path.join(self.examples_dir, self.project_name + "_output"))
                 if not os.path.isdir(output_dir):
                     output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
@@ -4788,7 +4778,6 @@ class AestimoGUI(customtkinter.CTk):
                     metrics_to_show = led_metrics
             elif is_solar and not is_study_data:
                 print("DEBUG: Standard Solar Run. Building publication solar figures and metrics.")
-                import aestimo
                 output_dir = getattr(aestimo, 'output_directory', os.path.join(self.examples_dir, self.project_name + "_output"))
                 if not os.path.isdir(output_dir):
                     output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
@@ -4806,7 +4795,6 @@ class AestimoGUI(customtkinter.CTk):
                         metrics_to_show = metrics
             elif is_qw and not is_study_data and not is_qw_data:
                 print("DEBUG: Standard QW Run. Building publication QW figures and metrics.")
-                import aestimo
                 output_dir = getattr(aestimo, 'output_directory', os.path.join(self.examples_dir, self.project_name + "_output"))
                 if not os.path.isdir(output_dir):
                     output_dir = os.path.join(self.examples_dir, self.project_name + "_output")
@@ -5630,7 +5618,6 @@ STATUS: VERIFIED PRODUCTION GRADE
             }
             
             # Initialize Structure
-            import aestimo
             # We must import database inside or use the one we have
             # aestimo uses 'from database import ...' so it uses the module.
             # since we update the module in-memory, it should use our updates.
