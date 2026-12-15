@@ -102,6 +102,48 @@ class GUIProjectFilesTests(unittest.TestCase):
             self.assertEqual(project.read_text(encoding='utf-8'), '{"original": true}')
             self.assertEqual(list(Path(directory).glob('*.tmp')), [])
 
+    def test_malformed_database_import_does_not_update_any_section(self):
+        with TemporaryDirectory() as directory:
+            payload = {'materialproperty': {'New': {'Eg': 1.2}},
+                       'alloyproperty': ['invalid section']}
+            path = Path(directory) / 'bad_database.json'
+            path.write_text(json.dumps(payload), encoding='utf-8')
+            materials = {'Original': {'Eg': 1.1}}
+            app = SimpleNamespace(examples_dir=directory, db_selector=Mock(),
+                                  update_material_editor=Mock())
+            with patch('aestimo_gui.database.materialproperty', materials), \
+                    patch('tkinter.filedialog.askopenfilename', return_value=str(path)), \
+                    patch('tkinter.messagebox.showerror') as error, \
+                    patch('tkinter.messagebox.showinfo') as info:
+                AestimoGUI.load_database_from_file(app)
+            self.assertEqual(materials, {'Original': {'Eg': 1.1}})
+            error.assert_called_once()
+            info.assert_not_called()
+            app.update_material_editor.assert_not_called()
+
+    def test_valid_database_import_preserves_existing_keys(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'database.json'
+            path.write_text(json.dumps({'materialproperty': {'New': {'Eg': 1.2}},
+                                        'alloyproperty': {'NewAlloy': {'B': 0.5}}}),
+                            encoding='utf-8')
+            materials = {'Original': {'Eg': 1.1}}
+            alloys = {}
+            app = SimpleNamespace(examples_dir=directory, db_selector=Mock(),
+                                  update_material_editor=Mock())
+            with patch('aestimo_gui.database.materialproperty', materials), \
+                    patch('aestimo_gui.database.alloyproperty', alloys), \
+                    patch('tkinter.filedialog.askopenfilename', return_value=str(path)), \
+                    patch('tkinter.messagebox.showerror') as error, \
+                    patch('tkinter.messagebox.showinfo') as info:
+                AestimoGUI.load_database_from_file(app)
+            self.assertEqual(materials['Original'], {'Eg': 1.1})
+            self.assertEqual(materials['New'], {'Eg': 1.2})
+            self.assertEqual(alloys['NewAlloy'], {'B': 0.5})
+            error.assert_not_called()
+            info.assert_called_once()
+            app.update_material_editor.assert_called_once()
+
     def test_utf8_project_load_is_independent_of_system_encoding(self):
         with TemporaryDirectory() as directory:
             project = Path(directory) / 'quantum_well.json'

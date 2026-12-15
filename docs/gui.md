@@ -97,7 +97,9 @@ In **Database**, **Update In-Memory** applies edited properties to the running
 application. **Save to File** exports the database, **Load from File** imports
 one, and **Reset Defaults** restores the startup values. These are separate from
 **Save Project** and **Load Project**. Retain the database file alongside any
-project that depends on modified material parameters.
+project that depends on modified material parameters. Database imports check
+the JSON section types before changing in-memory material tables, so a malformed
+section cannot leave earlier sections partially imported.
 
 Project and user-database JSON files are read and written as UTF-8. Automatic
 creation of `untitled_project.json` preserves an existing file; use **Save

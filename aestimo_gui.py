@@ -5955,14 +5955,18 @@ STATUS: VERIFIED PRODUCTION GRADE
             try:
                 with open(file_path, "r", encoding="utf-8") as f:
                     full_db = json.load(f)
-                
-                if "materialproperty" in full_db:
-                    database.materialproperty.update(full_db["materialproperty"])
-                if "alloyproperty" in full_db:
-                    database.alloyproperty.update(full_db["alloyproperty"])
-                if "alloyproperty4" in full_db:
-                    database.alloyproperty4.update(full_db["alloyproperty4"])
-                
+
+                if not isinstance(full_db, dict):
+                    raise ValueError("Database file must contain a JSON object.")
+                sections = ("materialproperty", "alloyproperty", "alloyproperty4")
+                for section in sections:
+                    if section in full_db and not isinstance(full_db[section], dict):
+                        raise ValueError(f"Database section '{section}' must be a JSON object.")
+
+                for section in sections:
+                    if section in full_db:
+                        getattr(database, section).update(full_db[section])
+
                 # Refresh current view
                 self.update_material_editor(self.db_selector.get())
                 tkinter.messagebox.showinfo("Success", "Database loaded and updated in memory.")

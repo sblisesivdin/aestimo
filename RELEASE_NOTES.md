@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Validate user database JSON section types before modifying in-memory material
+  tables, preventing partial imports when a later section is malformed.
 - Protect automatic default-project creation from incomplete writes and stage
   console logs and quantum-well traceability JSON before replacing existing files.
 - Write GUI project and user-database JSON through temporary files and atomic
