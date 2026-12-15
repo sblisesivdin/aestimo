@@ -125,4 +125,20 @@ jobs:
                         or rule.get("severity") or "unknown")
             print(f"  #{alert['number']} {severity} {rule.get('id')} "
                   f"{loc.get('path')}:{loc.get('start_line')}")
+        # Samples from non-critical quality rules, prioritizing tests/examples.
+        for rule_id in ("py/unused-import", "py/repeated-import",
+                        "py/unused-local-variable", "py/empty-except"):
+            matching = [a for a in alerts
+                        if (a.get("rule") or {}).get("id") == rule_id]
+            matching.sort(key=lambda a: (
+                not str(((a.get("most_recent_instance") or {})
+                         .get("location") or {}).get("path", "")).startswith("examples/"),
+                a.get("number", 0),
+            ))
+            print(f"Examples for {rule_id}: {len(matching)} total")
+            for alert in matching[:40]:
+                loc = ((alert.get("most_recent_instance") or {}).get("location")
+                       or {})
+                print(f"  #{alert['number']} {loc.get('path')}:"
+                      f"{loc.get('start_line')}")
         PY
