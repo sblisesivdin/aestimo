@@ -1781,7 +1781,6 @@ def calc_field(sigma, eps):
     # i index over z co-ordinates
     # j index over z' co-ordinates
     # Note: sigma is a number density per unit area, needs to be converted to Couloumb per unit area
-    sigma = sigma
     F0 = -np.sum(q * sigma) / (2.0)  # CMP'deki i ve j yer değişebilir - de + olabilir
     # is the above necessary since the total field due to the structure should be zero.
     # Do running integral
@@ -5079,6 +5078,7 @@ def run_aestimo(input_obj, drawFigures=drawFigures, show=True):
         result = Poisson_Schrodinger(model)
     
     print(f"DEBUG: Poisson_Schrodinger done. checking comp_scheme for DD routing: {model.comp_scheme}")
+    result_dd = None
     if model.comp_scheme in (7, 10):
         if model.comp_scheme == 10:
             model.use_newton_solver = True
@@ -5113,7 +5113,7 @@ def run_aestimo(input_obj, drawFigures=drawFigures, show=True):
 
     # If DD was performed, return that result as it contains more info
     final_res = result
-    if model.comp_scheme in (7, 8, 9, 10) and 'result_dd' in locals():
+    if result_dd is not None:
         final_res = result_dd
 
     # Quantum-Well Confined States Solver Hook (Advanced Physics Mode)

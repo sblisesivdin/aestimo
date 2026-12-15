@@ -249,11 +249,11 @@ def Ubernoulli(x,sg):
         bernp[count]=bp
         bernn[count]=bn
       
-    if (sg ==1):
-        b=bernp
-    elif (sg ==0):
-        b=bernn
-    return b
+    if sg == 1:
+        return bernp
+    if sg == 0:
+        return bernn
+    raise ValueError("sg must be 0 or 1")
 
 
 def Ubern(x):

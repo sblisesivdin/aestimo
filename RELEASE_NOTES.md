@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Guard invalid Bernoulli selector values and make the optional drift-diffusion
+  result path explicit, without changing results for supported inputs.
 - Replace the unparseable legacy reverse-transport draft with a fail-fast
   compatibility entry point; it no longer risks presenting fabricated zero-current
   plots as solver output. The implemented study remains in
