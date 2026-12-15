@@ -62,3 +62,67 @@ jobs:
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:${{matrix.language}}"
+
+    - name: Summarize open code scanning alerts
+      if: github.event_name != 'pull_request'
+      continue-on-error: true
+      timeout-minutes: 3
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        python - <<'PY'
+        import collections
+        import json
+        import os
+        import urllib.parse
+        import urllib.request
+
+        repo = os.environ["GITHUB_REPOSITORY"]
+        token = os.environ["GH_TOKEN"]
+        alerts = []
+        for page in range(1, 21):
+            query = urllib.parse.urlencode({
+                "state": "open", "ref": "refs/heads/master",
+                "per_page": 100, "page": page,
+            })
+            url = f"https://api.github.com/repos/{repo}/code-scanning/alerts?{query}"
+            request = urllib.request.Request(url, headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+            })
+            with urllib.request.urlopen(request, timeout=25) as response:
+                batch = json.load(response)
+            alerts.extend(batch)
+            if len(batch) < 100:
+                break
+
+        def priority(alert):
+            rule = alert.get("rule") or {}
+            severity = (rule.get("security_severity_level")
+                        or rule.get("severity") or "note").lower()
+            order = {"critical": 0, "high": 1, "error": 2, "medium": 3,
+                     "warning": 4, "low": 5, "note": 6}
+            return order.get(severity, 7), alert.get("number", 0)
+
+        print(f"Open code scanning alerts on master: {len(alerts)}")
+        by_severity = collections.Counter(
+            (a.get("rule") or {}).get("security_severity_level")
+            or (a.get("rule") or {}).get("severity") or "unknown"
+            for a in alerts
+        )
+        by_rule = collections.Counter(
+            (a.get("rule") or {}).get("id") or "unknown" for a in alerts
+        )
+        print("By severity:", dict(by_severity))
+        print("Most frequent rules:", by_rule.most_common(25))
+        print("Highest-priority alerts (number, severity, rule, location):")
+        for alert in sorted(alerts, key=priority)[:50]:
+            rule = alert.get("rule") or {}
+            loc = ((alert.get("most_recent_instance") or {}).get("location")
+                   or {})
+            severity = (rule.get("security_severity_level")
+                        or rule.get("severity") or "unknown")
+            print(f"  #{alert['number']} {severity} {rule.get('id')} "
+                  f"{loc.get('path')}:{loc.get('start_line')}")
+        PY
