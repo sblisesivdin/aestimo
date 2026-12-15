@@ -45,6 +45,7 @@ import tkinter.messagebox
 import tkinter.filedialog
 from aeslibs.validation_policy import reviewed_status, reference_status, UNVERIFIED_REFERENCE
 from aeslibs.gui_resources import prepare_gui_examples, resolve_gui_reference
+from aeslibs.file_io import write_json_atomically
 import customtkinter
 import json
 import types
@@ -1803,8 +1804,7 @@ class AestimoGUI(customtkinter.CTk):
         if file_path:
             try:
                 config = self.get_current_configuration()
-                with open(file_path, "w", encoding="utf-8") as f:
-                    json.dump(config, f, indent=4)
+                write_json_atomically(file_path, config)
                 # Extract project name from filename
                 self.project_name = os.path.splitext(os.path.basename(file_path))[0]
                 self.status_label.configure(text=f"Saved: {self.project_name}", text_color="green")
@@ -5942,8 +5942,7 @@ STATUS: VERIFIED PRODUCTION GRADE
                     "alloyproperty": database.alloyproperty,
                     "alloyproperty4": database.alloyproperty4
                 }
-                with open(file_path, "w", encoding="utf-8") as f:
-                    json.dump(full_db, f, indent=4)
+                write_json_atomically(file_path, full_db)
                 tkinter.messagebox.showinfo("Success", "Database saved successfully.")
             except Exception as e:
                 tkinter.messagebox.showerror("Error", str(e))

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Write GUI project and user-database JSON through temporary files and atomic
+  replacement; remove incomplete bundled presets after failed copies.
 - Narrow exception handling during JSON numeric conversion and GUI quantum-region
   parsing so unexpected process-level exceptions are not silently swallowed.
 - Document the trust boundary for executable Python input files.

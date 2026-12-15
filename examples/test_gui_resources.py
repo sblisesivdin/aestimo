@@ -3,6 +3,7 @@ import os
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -32,6 +33,18 @@ class TestGUIResources(unittest.TestCase):
             self.assertEqual(project.read_text(), '{"user_edited": true}\n')
             self.assertNotEqual(project.read_bytes(), (bundled / project.name).read_bytes())
             self.assertFalse((target / 'sample_pn.py').exists())
+
+    def test_failed_preset_copy_does_not_leave_partial_file(self):
+        with TemporaryDirectory() as temporary:
+            target = Path(temporary) / 'examples'
+            with patch('aeslibs.gui_resources.shutil.copyfileobj',
+                       side_effect=OSError('simulated read failure')):
+                with self.assertRaises(OSError):
+                    prepare_gui_examples(target)
+            self.assertEqual(list(target.rglob('*.json')), [])
+            self.assertEqual(list(target.rglob('*.csv')), [])
+            prepare_gui_examples(target)
+            self.assertTrue((target / 'gaas_tobin1990_benchmark.json').is_file())
 
     def test_preset_reference_paths_resolve_outside_checkout(self):
         with TemporaryDirectory() as temporary:

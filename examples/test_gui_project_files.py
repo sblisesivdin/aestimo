@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from aestimo_gui import AestimoGUI
+from aeslibs.file_io import write_json_atomically
 
 
 class GUIProjectFilesTests(unittest.TestCase):
@@ -43,6 +44,31 @@ class GUIProjectFilesTests(unittest.TestCase):
                                   get_current_configuration=configuration)
             AestimoGUI.auto_save_default_project(app)
             self.assertEqual(json.loads(project.read_text()), {'other_launch': True})
+
+    def test_failed_project_save_does_not_truncate_existing_file(self):
+        with TemporaryDirectory() as directory:
+            project = Path(directory) / 'project.json'
+            original = b'{"user_edited": true}\n'
+            project.write_bytes(original)
+            app = SimpleNamespace(examples_dir=directory, project_name='project',
+                                  get_current_configuration=lambda: {'invalid': object()},
+                                  status_label=Mock())
+            with patch('tkinter.filedialog.asksaveasfilename', return_value=str(project)), \
+                    patch('tkinter.messagebox.showerror') as error:
+                AestimoGUI.save_project(app)
+            self.assertEqual(project.read_bytes(), original)
+            self.assertEqual(list(Path(directory).glob('*.tmp')), [])
+            error.assert_called_once()
+
+    def test_atomic_json_replacement_cleans_up_on_io_error(self):
+        with TemporaryDirectory() as directory:
+            project = Path(directory) / 'project.json'
+            project.write_text('{"original": true}', encoding='utf-8')
+            with patch('aeslibs.file_io.os.replace', side_effect=OSError('disk error')):
+                with self.assertRaises(OSError):
+                    write_json_atomically(project, {'replacement': True})
+            self.assertEqual(project.read_text(encoding='utf-8'), '{"original": true}')
+            self.assertEqual(list(Path(directory).glob('*.tmp')), [])
 
     def test_utf8_project_load_is_independent_of_system_encoding(self):
         with TemporaryDirectory() as directory:
