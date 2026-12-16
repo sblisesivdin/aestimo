@@ -51,10 +51,6 @@ def format_chemical_formula(material, mole=0.0, mole_y=0.0, use_mathtext=True):
 
     # Ternary alloys
     if mat in database.alloyproperty:
-        alloy_info = database.alloyproperty[mat]
-        m1 = alloy_info.get("Material1", "")
-        m2 = alloy_info.get("Material2", "")
-
         # Standard naming patterns
         if mat == "AlGaAs":
             if use_mathtext:
@@ -449,7 +445,6 @@ def calculate_display_geometry(layers, scale_mode="AUTO", total_span=100.0, mqw_
     if active_scale == "AUTO":
         active_scale = "SCHEMATIC SCALE" if ratio > 15.0 else "TRUE SCALE"
 
-    N = len(layers)
     geom_layers = []
 
     # Calculate physical coordinates (accumulated along z)
@@ -531,8 +526,6 @@ def parse_and_validate_structure(layers, mat_system="Zincblende", temp_k=300.0, 
         return False, ["Structure is empty. Please define at least one layer."], [], []
 
     total_th = 0.0
-    has_well = False
-    has_doped = False
 
     for idx, l in enumerate(layers):
         mat = str(l.get("material", "")).strip()
@@ -578,8 +571,6 @@ def parse_and_validate_structure(layers, mat_system="Zincblende", temp_k=300.0, 
             dop = float(l.get("doping", 0.0))
             if dop < 0.0:
                 errors.append(f"Layer {idx + 1} ({mat}): Doping cannot be negative (got {dop}).")
-            if dop > 1e15:
-                has_doped = True
         except (ValueError, TypeError):
             errors.append(f"Layer {idx + 1} ({mat}): Non-numeric doping.")
             dop = 0.0
@@ -587,10 +578,6 @@ def parse_and_validate_structure(layers, mat_system="Zincblende", temp_k=300.0, 
         dtype = str(l.get("doping_type", "n")).lower()
         if dtype not in ("n", "p", "i", "undoped"):
             warnings.append(f"Layer {idx + 1} ({mat}): Unrecognized doping type '{dtype}', defaulting to 'n'.")
-
-        ltype = str(l.get("type", "barrier")).lower()
-        if "well" in ltype:
-            has_well = True
 
         # Extract electronic properties
         props = extract_layer_properties(l, temp_k, mat_system, provenance_dict)
@@ -844,7 +831,6 @@ def _draw_layer_stack_horizontal(ax, layers, geom, palette, selected_layer_idx=N
     for i, gl in enumerate(geom_layers):
         l = layers[i]
         z0 = gl["z0_disp"]
-        z1 = gl["z1_disp"]
         w = gl["d_disp"]
         d_phys = gl["d_phys"]
 
@@ -1167,7 +1153,6 @@ def _draw_layer_stack_detailed(ax, layers, geom, palette, selected_layer_idx=Non
             fontsize=8, ha="center", va="center", weight="bold")
 
     # Invert so growth goes bottom-to-top (Substrate at base)
-    total_span = 1.0
     for i, gl in enumerate(geom_layers):
         l = layers[i]
         d_phys = gl["d_phys"]

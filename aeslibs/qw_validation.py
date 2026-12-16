@@ -252,8 +252,6 @@ def generate_qw_validation_report_markdown(
             mult = 1000.0
         else:
             mult = 1.0
-        unit_str = "meV" if mult == 1000.0 or "mev" in target.lower() else ""
-
         status = assess_qw_comparison(m)
 
         lines.append(

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused structure-diagram scratch values and quantum-well report text;
+  preserve layer validation, display geometry, rendering, and energy conversions.
 - Remove unused local bindings in the Tsang laser and Nakamura LED benchmarks;
   retain solver shunt-resistance inputs and the threshold-gain calculation.
 - Remove unused module imports in plotting and quantum-well support without
