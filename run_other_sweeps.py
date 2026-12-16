@@ -2,7 +2,6 @@ import os
 import sys
 import json
 import numpy as np
-import time
 
 sys.path.insert(0, os.path.abspath('.'))
 import aestimo

@@ -9,7 +9,6 @@ import aestimo
 from aeslibs.experimental_validation import (
     load_current_from_avcurr,
     apply_parasitic_resistances,
-    calculate_ideality_factor
 )
 
 def get_base_config():

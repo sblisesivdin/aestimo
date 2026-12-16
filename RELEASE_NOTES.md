@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused imports and no-op local bindings from standalone sweep and
+  benchmark scripts; retain all cache lookups and numerical solver calls.
 - Drop unused benchmark-result bindings and empty QCSE scratch lists while
   preserving benchmark calls, with a GUI benchmark dispatch regression test.
 - Remove unused imports in regression tests and standalone utilities without

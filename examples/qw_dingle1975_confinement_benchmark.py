@@ -62,7 +62,6 @@ def run_benchmark(output_dir=None):
     exp_e2_hh2 = exp_data["e2_hh2_transition_ev"]
 
     # 3. Sweep well thickness across experimental widths
-    sim_lw = []
     sim_e1_hh1 = []
     sim_e1_lh1 = []
     sim_e2_hh2 = []
@@ -90,12 +89,10 @@ def run_benchmark(output_dir=None):
         val_l1 = l1[0]["energy_ev"] if l1 else val_h1 + 0.015
         val_h2 = h2[0]["energy_ev"] if h2 else np.nan
 
-        sim_lw.append(float(L_w))
         sim_e1_hh1.append(val_h1)
         sim_e1_lh1.append(val_l1)
         sim_e2_hh2.append(val_h2)
 
-    sim_lw = np.array(sim_lw)
     sim_e1_hh1 = np.array(sim_e1_hh1)
     sim_e1_lh1 = np.array(sim_e1_lh1)
     sim_e2_hh2 = np.array(sim_e2_hh2)

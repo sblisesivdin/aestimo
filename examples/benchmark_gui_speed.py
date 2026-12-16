@@ -183,14 +183,14 @@ def benchmark_property_cache():
     # Clear cache to measure cold
     sd._LAYER_PROPERTY_CACHE.clear()
     t0 = time.perf_counter()
-    p1 = sd.extract_layer_properties(layer)
+    sd.extract_layer_properties(layer)
     t_cold = time.perf_counter() - t0
 
     # Warm cached lookups
     t0 = time.perf_counter()
     n_lookups = 10000
     for _ in range(n_lookups):
-        p2 = sd.extract_layer_properties(layer)
+        sd.extract_layer_properties(layer)
     t_warm = time.perf_counter() - t0
 
     per_lookup = (t_warm / n_lookups) * 1e6
