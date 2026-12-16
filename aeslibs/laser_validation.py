@@ -11,7 +11,6 @@ import os
 import json
 from aeslibs.validation_policy import reviewed_status
 import numpy as np
-import matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 

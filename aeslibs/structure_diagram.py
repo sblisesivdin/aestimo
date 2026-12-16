@@ -13,15 +13,11 @@ and raster export (PDF, SVG, 300+ DPI PNG).
 """
 
 import os
-import re
 import math
-import copy
 import numpy as np
 import matplotlib
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
-from matplotlib.path import Path
-import matplotlib.patheffects as path_effects
 
 import database
 

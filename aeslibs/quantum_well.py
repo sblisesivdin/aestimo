@@ -20,10 +20,9 @@ Equations:
 """
 
 from __future__ import annotations
-import math
 import numpy as np
 import scipy.linalg as la
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List, Dict, Tuple, Optional, Any
 
 import database

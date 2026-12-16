@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused module imports in plotting and quantum-well support without
+  changing dataclass definitions, rendering, or numerical operations.
 - Remove unused imports and no-op local bindings from standalone sweep and
   benchmark scripts; retain all cache lookups and numerical solver calls.
 - Drop unused benchmark-result bindings and empty QCSE scratch lists while
