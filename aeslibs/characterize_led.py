@@ -9,7 +9,6 @@ efficiency droop profiles, and electroluminescence (EL) emission spectra.
 from __future__ import annotations
 import numpy as np
 import scipy.constants as const
-from scipy.ndimage import gaussian_filter1d
 
 # Physical constants in SI
 Q_ELEC = const.e                       # 1.602176634e-19 C

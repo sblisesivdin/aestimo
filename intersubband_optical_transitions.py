@@ -147,7 +147,7 @@ Keep track of whether you are dealing with real or natural frequencies.
 import numpy as np
 from scipy.integrate import simpson as simps
 import matplotlib.pyplot as pl
-from itertools import combinations,permutations
+from itertools import combinations
 import types
 from scipy.linalg import eigh,eig
 
@@ -1017,7 +1017,6 @@ if __name__ == "__main__":
     import config
     import database
     import aestimo
-    import os
     import time
     
     np.set_printoptions(precision=3,linewidth=180)

@@ -6,7 +6,6 @@ Created on Wed Aug 14 08:52:43 2019
 """
 import numpy as np
 from math import*
-from scipy import sparse as sp
 from scipy.sparse.linalg import spsolve
 
 from .func_lib import DDGphin2n,DDGphip2p,Ucompmass,Ucomplap,Ucompconst

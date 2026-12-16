@@ -11,7 +11,6 @@ import sys
 import unittest
 from tempfile import TemporaryDirectory
 import json
-import numpy as np
 import matplotlib
 matplotlib.use("Agg", force=True)
 import matplotlib.pyplot as plt
@@ -22,7 +21,6 @@ if base_dir not in sys.path:
     sys.path.insert(0, base_dir)
 
 import aeslibs.structure_diagram as sd
-import database
 
 class TestStructureDiagram(unittest.TestCase):
     """Test suite for aeslibs/structure_diagram.py"""

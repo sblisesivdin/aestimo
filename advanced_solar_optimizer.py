@@ -5,7 +5,6 @@ import os
 import sys
 import json
 import numpy as np
-import pandas as pd
 from pathlib import Path
 from scipy.optimize import differential_evolution
 

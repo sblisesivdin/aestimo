@@ -20,7 +20,7 @@ Functions:
 
 import numpy as np
 import os
-from scipy import integrate, constants
+from scipy import constants
 
 # Physical constants
 q = constants.e  # Elementary charge (C)

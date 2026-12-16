@@ -26,7 +26,6 @@ if REPO_ROOT not in sys.path:
 import matplotlib
 matplotlib.use('Agg', force=True)
 
-import aeslibs.quantum_well as qw
 import aeslibs.qw_validation as qw_val
 
 

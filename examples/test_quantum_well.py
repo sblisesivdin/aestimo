@@ -28,13 +28,11 @@ WORKSPACE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
 
-from aeslibs import quantum_well as qw
 from aeslibs.quantum_well import (
     solve_effective_mass_schrodinger_1d,
     compute_optical_transitions,
     compute_quantum_carrier_density,
     solve_quantum_well,
-    QuantumWellResult,
     HBAR2_OVER_2M0_EV_NM2,
     HC_EV_NM
 )

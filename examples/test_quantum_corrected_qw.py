@@ -4,7 +4,6 @@
 import numpy as np
 import os
 import sys
-from os import path
 
 # Setup paths to find aeslibs
 root_dir = os.getcwd()

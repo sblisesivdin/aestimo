@@ -5,7 +5,6 @@ Optical Cavity Physics, Provenance Traceability, and GUI Figure Builders in Aest
 """
 
 from __future__ import annotations
-import os
 import sys
 import json
 import unittest
