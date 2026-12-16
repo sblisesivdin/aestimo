@@ -37,13 +37,12 @@ def get_base_config():
     return config
 
 def extract_metrics(v, j):
+    """Extract sweep metrics, raising on incomplete data or interpolation errors."""
     j_ma = j * 1000.0
-    if len(v) < 2 or len(j) < 2: return 0,0,0,0
+    if len(v) < 2 or len(j) < 2:
+        raise ValueError("Solar metrics require at least two I-V samples.")
     jsc = np.interp(0.0, v, j_ma)
-    try:
-        voc = np.interp(0.0, j_ma, v)
-    except:
-        voc = 0.0
+    voc = np.interp(0.0, j_ma, v)
     p = v * j_ma
     pmax = np.min(p)
     ff = abs(pmax / (jsc * voc)) if jsc * voc != 0 else 0.0

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reject incomplete I-V data and propagate metric interpolation errors in the
+  thickness, defect, and indium sweeps instead of substituting zero metrics;
+  failed points use the existing error-reporting path and are excluded from CSV.
 - Narrow numeric-input exception handling in experimental metadata and baseline
   configuration helpers; report malformed optional values while retaining the
   existing fallback values, and let interrupts and unexpected failures propagate.

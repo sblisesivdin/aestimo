@@ -45,25 +45,22 @@ def get_base_config():
     return config
 
 def extract_solar_metrics(v, j):
+    """Extract sweep metrics, raising on incomplete data or interpolation errors."""
     # j is in A/cm^2, v in Volts
     # Convert j to mA/cm^2 for standard reporting
     j_ma = j * 1000.0
     
     if len(v) < 2 or len(j) < 2:
-        return 0, 0, 0, 0
+        raise ValueError("Solar metrics require at least two I-V samples.")
         
     # Jsc is J at V=0
     jsc = np.interp(0.0, v, j_ma)
     
     # Voc is V at J=0
     # Find zero crossing
-    try:
-        # np.interp needs x to be monotonically increasing, and we want to interpolate V(J)
-        # However, J goes from negative (Jsc) to positive
-        v_interp = np.interp(0.0, j_ma, v)
-        voc = v_interp
-    except:
-        voc = 0.0
+    # np.interp needs x to be monotonically increasing, and we want to interpolate V(J)
+    # However, J goes from negative (Jsc) to positive
+    voc = np.interp(0.0, j_ma, v)
         
     # Power
     p = v * j_ma
