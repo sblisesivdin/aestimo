@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused local bindings in the Tsang laser and Nakamura LED benchmarks;
+  retain solver shunt-resistance inputs and the threshold-gain calculation.
 - Remove unused module imports in plotting and quantum-well support without
   changing dataclass definitions, rendering, or numerical operations.
 - Remove unused imports and no-op local bindings from standalone sweep and

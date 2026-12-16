@@ -100,9 +100,8 @@ def run_nakamura1995_benchmark():
     area_cm2 = float(config.get("area", 1.225e-3))
     sim_i_ma = sim_j_ma_cm2 * area_cm2
     
-    # Apply series and shunt resistances
+    # Apply series resistance to the terminal voltage; Rsh is passed to the solver.
     rs = float(config.get("rs", 12.5))
-    rsh = float(config.get("rsh", 5.0e6))
     v_terminal = sim_v + (sim_i_ma * 1e-3) * rs
     
     # Analyze Electrical Metrics

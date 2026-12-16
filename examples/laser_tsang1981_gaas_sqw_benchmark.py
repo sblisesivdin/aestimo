@@ -103,7 +103,6 @@ def run_tsang1981_benchmark():
     
     area_cm2 = float(config.get("area", 1.0e-4))
     rs = float(config.get("rs", 1.0))
-    rsh = float(config.get("rsh", 1.0e7))
     
     # Intrinsic diode forward current and terminal voltage
     sim_i_dd_ma = j_dd_ma_cm2 * area_cm2
@@ -130,7 +129,7 @@ def run_tsang1981_benchmark():
     cav_losses = calculate_cavity_optical_losses(
         cavity_length_um=L_um, r1=r1, r2=r2, alpha_internal_cm1=alpha_i, group_index=n_g
     )
-    th_gain = calculate_threshold_gain_and_carrier_density(
+    calculate_threshold_gain_and_carrier_density(
         alpha_tot_cm1=cav_losses['alpha_tot_cm1'],
         confinement_factor=gamma,
         g0_cm1=g0,
