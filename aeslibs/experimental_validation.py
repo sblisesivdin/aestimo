@@ -18,6 +18,7 @@ Functions:
 - apply_parasitic_resistances: Apply Rs and Rsh to simulated data
 """
 
+import logging
 import numpy as np
 import os
 from scipy import constants
@@ -25,6 +26,7 @@ from scipy import constants
 # Physical constants
 q = constants.e  # Elementary charge (C)
 kb = constants.k  # Boltzmann constant (J/K)
+_logger = logging.getLogger(__name__)
 
 
 def load_experimental_data(filepath):
@@ -71,7 +73,7 @@ def load_experimental_metadata(filepath):
         
     try:
         with open(filepath, 'r') as f:
-            for line in f:
+            for line_number, line in enumerate(f, start=1):
                 if not line.startswith('#'):
                     break # Stop at first non-comment line
                 
@@ -81,8 +83,9 @@ def load_experimental_metadata(filepath):
                     parts = line.split('Area:')[1].split('cm^2')[0]
                     try:
                         metadata['area_cm2'] = float(parts.strip())
-                    except:
-                        pass
+                    except ValueError as error:
+                        _logger.warning("Ignoring invalid area metadata in %s at line %d: %s",
+                                        filepath, line_number, error)
                 
                 # Parse Doping
                 if 'Doping:' in line:
@@ -96,9 +99,10 @@ def load_experimental_metadata(filepath):
                         if 'n-side:' in line_content:
                             n_part = line_content.split('n-side:')[1].replace('cm^-3','').strip()
                             metadata['doping_n'] = float(n_part)
-                    except:
-                        pass
-    except Exception as e:
+                    except ValueError as error:
+                        _logger.warning("Ignoring invalid doping metadata in %s at line %d: %s",
+                                        filepath, line_number, error)
+    except (OSError, UnicodeError) as e:
         print(f"Warning: Could not parse metadata from {filepath}: {e}")
         
     return metadata

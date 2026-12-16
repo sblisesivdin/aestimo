@@ -5,6 +5,7 @@ Dark I-V sweep: 0 V → 1.6 V in 0.05 V steps.
 """
 
 import json
+import logging
 import os
 import sys
 import shutil
@@ -20,6 +21,7 @@ from aeslibs.experimental_validation import (
 
 RESULTS = "results"
 OUTPUT_DIR = "baseline_dark_output"
+_logger = logging.getLogger(__name__)
 
 def setup_directories():
     for d in ["band_diagrams","iv_curves","polarization","thickness_sweep",
@@ -50,8 +52,11 @@ def build_config(json_path):
               "grid_step","area","rs","rsh","G_optical","diffusion_len","tat_field",
               "taun0","taup0"]:
         if k in raw:
-            try: raw[k] = float(raw[k])
-            except: pass
+            try:
+                raw[k] = float(raw[k])
+            except (TypeError, ValueError, OverflowError) as error:
+                _logger.warning("Could not convert baseline setting %s to a number; "
+                                "keeping its original value: %s", k, error)
 
     # ── Standard aliases ──────────────────────────────────────────────────────
     raw["Fapplied"]    = raw.get("field",  0.0)

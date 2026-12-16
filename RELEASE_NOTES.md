@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Narrow numeric-input exception handling in experimental metadata and baseline
+  configuration helpers; report malformed optional values while retaining the
+  existing fallback values, and let interrupts and unexpected failures propagate.
 - Remove unused structure-diagram scratch values and quantum-well report text;
   preserve layer validation, display geometry, rendering, and energy conversions.
 - Remove unused local bindings in the Tsang laser and Nakamura LED benchmarks;
