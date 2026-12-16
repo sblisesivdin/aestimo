@@ -19,3 +19,34 @@ class BernoulliSelectorTests(TestCase):
     def test_invalid_selector_is_reported(self):
         with self.assertRaisesRegex(ValueError, "sg must be 0 or 1"):
             Ubernoulli(np.array([0.0, 0.1]), 2)
+
+
+class GUIBenchmarkDispatchTests(TestCase):
+    def test_benchmarks_still_run_in_order_and_close_gui(self):
+        from unittest.mock import Mock, patch
+        from contextlib import ExitStack
+        from examples import benchmark_gui_speed as benchmark
+
+        app = Mock()
+        observed = []
+        benchmark_names = (
+            "benchmark_project_loading",
+            "benchmark_structure_diagram_rendering",
+            "benchmark_figure_display",
+            "benchmark_log_poller",
+            "benchmark_property_cache",
+        )
+        with patch.object(benchmark, "AestimoGUI", return_value=app):
+            with ExitStack() as stack:
+                for name in benchmark_names:
+                    stack.enter_context(
+                        patch.object(
+                            benchmark,
+                            name,
+                            side_effect=lambda *args, _name=name: observed.append(_name),
+                        )
+                    )
+                benchmark.main()
+        self.assertEqual(observed, list(benchmark_names))
+        app.withdraw.assert_called_once_with()
+        app.destroy.assert_called_once_with()

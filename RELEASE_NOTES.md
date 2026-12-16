@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+- Drop unused benchmark-result bindings and empty QCSE scratch lists while
+  preserving benchmark calls, with a GUI benchmark dispatch regression test.
 - Remove unused imports in regression tests and standalone utilities without
-   changing simulation or benchmark calculations.
+  changing simulation or benchmark calculations.
 - Remove redundant function-local imports of already loaded GUI modules.
 - Remove unused imports from standalone examples, benchmark scripts and
   tests, and an unreachable Bernoulli return without altering solver paths.

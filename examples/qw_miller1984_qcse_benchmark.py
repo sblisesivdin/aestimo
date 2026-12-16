@@ -89,8 +89,6 @@ def run_benchmark(output_dir=None):
     sim_fields = []
     sim_hh_shifts = []
     sim_lh_shifts = []
-    sim_overlaps = []
-    sim_separations = []
 
     # Fine mesh for smooth curve plotting
     fine_fields_kv = np.linspace(0.0, 110.0, 23)

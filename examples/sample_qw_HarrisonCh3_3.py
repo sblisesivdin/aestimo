@@ -103,7 +103,6 @@ if __name__=="__main__":
     import matplotlib.pyplot as pl
     #import config
     import aestimo
-    import database
     
     logger = aestimo.logger
     

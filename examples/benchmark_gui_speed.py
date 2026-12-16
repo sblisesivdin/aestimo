@@ -207,11 +207,11 @@ def main():
     app.withdraw()  # Run headless without opening visible window
 
     try:
-        loading_res = benchmark_project_loading(app)
-        rendering_res = benchmark_structure_diagram_rendering(app)
-        display_res = benchmark_figure_display(app)
-        poller_res = benchmark_log_poller(app)
-        cache_res = benchmark_property_cache()
+        benchmark_project_loading(app)
+        benchmark_structure_diagram_rendering(app)
+        benchmark_figure_display(app)
+        benchmark_log_poller(app)
+        benchmark_property_cache()
 
         print("\n" + "=" * 65)
         print(" ALL BENCHMARKS COMPLETED SUCCESSFULLY")
