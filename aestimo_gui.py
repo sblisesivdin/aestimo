@@ -144,6 +144,8 @@ class AestimoGUI(customtkinter.CTk):
         # UI Performance & Throttling State
         self._suppress_diagram_updates = False
         self._diagram_update_after_id = None
+        self._console_poll_after_id = None
+        self._closing = False
         self._last_log_size = -1
         self._last_hover_time = 0.0
         self.all_materials = sorted(list(database.materialproperty.keys()) + 
@@ -269,7 +271,7 @@ class AestimoGUI(customtkinter.CTk):
                 print(f"[GUI DEBUG] Initial results check: {e}")
         
         # Start Console Stream Polling, Log Polling & Sim Queue Polling
-        self.after(40, self.poll_console_queue)
+        self._console_poll_after_id = self.after(40, self.poll_console_queue)
         self.after(2000, self.poll_log_file)
         self.after(100, self.poll_sim_queue)
 
@@ -1004,6 +1006,13 @@ class AestimoGUI(customtkinter.CTk):
 
     def poll_console_queue(self):
         """Drains captured stdout/stderr messages from log_queue and streams into console_text."""
+        if getattr(self, "_closing", False):
+            return
+        pending = getattr(self, "_console_poll_after_id", None)
+        self._console_poll_after_id = None
+        if pending is not None:
+            # Also keep manual polls from starting a second timer loop.
+            self.after_cancel(pending)
         try:
             items = []
             while hasattr(self, 'log_queue') and not self.log_queue.empty() and len(items) < 300:
@@ -1017,19 +1026,18 @@ class AestimoGUI(customtkinter.CTk):
                 self.console_text.insert("end", text_chunk)
 
                 # Bounded buffer to preserve high speed and low memory
-                try:
-                    line_count = int(self.console_text.index("end-1c").split(".")[0])
-                    if line_count > 3000:
-                        self.console_text.delete("1.0", f"{line_count - 2500}.0")
-                except Exception:
-                    pass
+                line_count = int(self.console_text.index("end-1c").split(".")[0])
+                if line_count > 3000:
+                    self.console_text.delete("1.0", f"{line_count - 2500}.0")
 
                 if getattr(self, "console_autoscroll_var", None) and self.console_autoscroll_var.get():
                     self.console_text.see("end")
-        except Exception:
-            pass
+        except tkinter.TclError:
+            if not getattr(self, "_closing", False):
+                raise
         finally:
-            self.after(40, self.poll_console_queue)
+            if not getattr(self, "_closing", False):
+                self._console_poll_after_id = self.after(40, self.poll_console_queue)
 
     def set_external_console_visible(self, visible: bool):
         """Shows (5) or hides (0) the external OS console window on Windows."""
@@ -1066,16 +1074,25 @@ class AestimoGUI(customtkinter.CTk):
 
     def on_closing(self):
         """Clean shutdown handler: restores streams, unhides external console if needed, and closes."""
+        if getattr(self, "_closing", False):
+            return
+        self._closing = True
         try:
-            if hasattr(self, '_original_stdout') and self._original_stdout:
+            if hasattr(self, '_original_stdout'):
                 sys.stdout = self._original_stdout
-            if hasattr(self, '_original_stderr') and self._original_stderr:
+            if hasattr(self, '_original_stderr'):
                 sys.stderr = self._original_stderr
+            pending = getattr(self, "_console_poll_after_id", None)
+            self._console_poll_after_id = None
+            if pending is not None:
+                try:
+                    self.after_cancel(pending)
+                except tkinter.TclError as error:
+                    self.report_callback_exception(type(error), error, error.__traceback__)
             if sys.platform == "win32":
                 self.set_external_console_visible(True)
-        except Exception:
-            pass
-        self.destroy()
+        finally:
+            self.destroy()
 
     def browse_exp_file(self):
         file_path = tkinter.filedialog.askopenfilename(

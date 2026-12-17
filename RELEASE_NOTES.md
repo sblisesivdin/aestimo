@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Track and cancel the GUI console poll timer on close, prevent duplicate timer
+  loops after manual polling, and expose unexpected console errors. Restore
+  original streams (including absent streams) and finish cleanup on close errors.
 - Keep GUI console capture working when the external output stream closes or
   fails: disable the broken echo with a queued diagnostic, preserve Unicode
   replacement, and let unexpected stream errors and interrupts propagate.
