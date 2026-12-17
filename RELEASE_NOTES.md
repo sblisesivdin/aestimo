@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Keep GUI console capture working when the external output stream closes or
+  fails: disable the broken echo with a queued diagnostic, preserve Unicode
+  replacement, and let unexpected stream errors and interrupts propagate.
 - Reject incomplete I-V data and propagate metric interpolation errors in the
   thickness, defect, and indium sweeps instead of substituting zero metrics;
   failed points use the existing error-reporting path and are excluded from CSV.

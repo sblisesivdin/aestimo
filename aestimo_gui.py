@@ -87,24 +87,33 @@ class QueueStream:
     def write(self, text):
         if text:
             self.target_queue.put((self.stream_name, text))
-            if self.echo_stream:
+            echo_stream = self.echo_stream
+            if echo_stream:
                 try:
-                    self.echo_stream.write(text)
+                    echo_stream.write(text)
                 except UnicodeEncodeError:
                     try:
-                        enc = getattr(self.echo_stream, 'encoding', 'utf-8') or 'ascii'
-                        self.echo_stream.write(text.encode(enc, errors='replace').decode(enc))
-                    except Exception:
-                        pass
-                except Exception:
-                    pass
+                        enc = getattr(echo_stream, 'encoding', 'utf-8') or 'ascii'
+                        echo_stream.write(text.encode(enc, errors='replace').decode(enc))
+                    except (OSError, ValueError, LookupError) as error:
+                        self._disable_echo(echo_stream, error)
+                except (OSError, ValueError) as error:
+                    self._disable_echo(echo_stream, error)
 
     def flush(self):
-        if self.echo_stream:
+        echo_stream = self.echo_stream
+        if echo_stream:
             try:
-                self.echo_stream.flush()
-            except Exception:
-                pass
+                echo_stream.flush()
+            except (OSError, ValueError) as error:
+                self._disable_echo(echo_stream, error)
+
+    def _disable_echo(self, echo_stream, error):
+        if self.echo_stream is echo_stream:
+            self.echo_stream = None
+            # Report directly to the GUI queue: printing/logging here could recurse
+            # through this same redirected stdout/stderr stream.
+            self.target_queue.put(("stderr", f"Warning: External {self.stream_name} echo disabled: {error}\n"))
 
     def isatty(self):
         return False
