@@ -590,7 +590,7 @@ class AestimoGUI(customtkinter.CTk):
         self.add_layer(material="InGaN", thickness=60.0, type="barrier", mole=0.57, doping=2.0e17, doping_type="n")
 
         # Initial diagram render
-        self.after(200, self.update_structure_diagram)
+        self.schedule_diagram_update(200)
         
     def setup_physics_tab(self):
         """Environment and Physics Models"""
@@ -1097,13 +1097,14 @@ class AestimoGUI(customtkinter.CTk):
                 sys.stdout = self._original_stdout
             if hasattr(self, '_original_stderr'):
                 sys.stderr = self._original_stderr
-            pending = getattr(self, "_console_poll_after_id", None)
-            self._console_poll_after_id = None
-            if pending is not None:
-                try:
-                    self.after_cancel(pending)
-                except tkinter.TclError as error:
-                    self.report_callback_exception(type(error), error, error.__traceback__)
+            for timer_attribute in ("_console_poll_after_id", "_diagram_update_after_id"):
+                pending = getattr(self, timer_attribute, None)
+                setattr(self, timer_attribute, None)
+                if pending is not None:
+                    try:
+                        self.after_cancel(pending)
+                    except tkinter.TclError as error:
+                        self.report_callback_exception(type(error), error, error.__traceback__)
             if sys.platform == "win32":
                 self.set_external_console_visible(True)
         finally:
@@ -1357,30 +1358,24 @@ class AestimoGUI(customtkinter.CTk):
 
     def schedule_diagram_update(self, delay_ms=150):
         """Schedules a debounced refresh of the structure diagram."""
-        if getattr(self, '_suppress_diagram_updates', False):
+        if getattr(self, '_suppress_diagram_updates', False) or getattr(self, '_closing', False):
             return
         if getattr(self, '_diagram_update_after_id', None) is not None:
-            try:
-                self.after_cancel(self._diagram_update_after_id)
-            except Exception:
-                pass
+            self.after_cancel(self._diagram_update_after_id)
             self._diagram_update_after_id = None
         self._diagram_update_after_id = self.after(delay_ms, self._run_scheduled_diagram_update)
 
     def _run_scheduled_diagram_update(self):
         self._diagram_update_after_id = None
-        if not getattr(self, '_suppress_diagram_updates', False):
+        if not getattr(self, '_suppress_diagram_updates', False) and not getattr(self, '_closing', False):
             self.update_structure_diagram()
 
     def update_structure_diagram(self):
         """Refreshes the visual layer-stack diagram, energy bands, and consistency status."""
-        if getattr(self, '_suppress_diagram_updates', False):
+        if getattr(self, '_suppress_diagram_updates', False) or getattr(self, '_closing', False):
             return
         if getattr(self, '_diagram_update_after_id', None) is not None:
-            try:
-                self.after_cancel(self._diagram_update_after_id)
-            except Exception:
-                pass
+            self.after_cancel(self._diagram_update_after_id)
             self._diagram_update_after_id = None
 
         if not hasattr(self, 'struct_canvas') or not hasattr(self, 'struct_fig'):
@@ -1475,8 +1470,10 @@ class AestimoGUI(customtkinter.CTk):
 
         try:
             self.struct_canvas.draw_idle()
-        except Exception:
-            pass
+        except tkinter.TclError:
+            if not getattr(self, '_closing', False):
+                raise
+            return
 
         # Update QW status label if result present
         if hasattr(self, 'qw_status_label'):

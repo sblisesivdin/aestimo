@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Track the initial structure-diagram refresh, cancel pending diagram work on
+  close, and block refresh requests after shutdown begins. Expose cancellation
+  and active-canvas errors instead of silently ignoring them.
 - Declare pointer-sized Win32 console API signatures, retain normal console-free
   startup, and report unavailable APIs without hiding unexpected errors. Add
   focused console-helper checks to the Windows compatibility job.
