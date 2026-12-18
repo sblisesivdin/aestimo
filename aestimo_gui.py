@@ -270,9 +270,8 @@ class AestimoGUI(customtkinter.CTk):
             except Exception as e:
                 print(f"[GUI DEBUG] Initial results check: {e}")
         
-        # Start Console Stream Polling, Log Polling & Sim Queue Polling
+        # Console output arrives through the stream queue, without log-file polling.
         self._console_poll_after_id = self.after(40, self.poll_console_queue)
-        self.after(2000, self.poll_log_file)
         self.after(100, self.poll_sim_queue)
 
         # Single-window GUI: hide external console window on Windows
@@ -5501,6 +5500,7 @@ STATUS: VERIFIED PRODUCTION GRADE
             titles = ["Band Diagram", "Charge Density", "Field", "I-V / Sweep", "Other"]
         
         # 1. Add standard figures
+        first_figure_tab = None
         for i, fig in enumerate(figures):
             if fig is None: 
                 print(f"[GUI DEBUG] display_figures: Skipping None figure at index {i}")
@@ -5508,6 +5508,8 @@ STATUS: VERIFIED PRODUCTION GRADE
                 
             name = titles[i] if i < len(titles) else f"Figure {i+1}"
             fig_tabview.add(name)
+            if first_figure_tab is None:
+                first_figure_tab = name
             
             canvas = FigureCanvasTkAgg(fig, master=fig_tabview.tab(name))
             canvas.draw()
@@ -5526,11 +5528,8 @@ STATUS: VERIFIED PRODUCTION GRADE
             canvas.mpl_connect("motion_notify_event", lambda event, c=canvas: self.on_plot_hover(event, c))
 
         # Explicitly set the first tab active to ensure immediate rasterization
-        if titles:
-            try:
-                fig_tabview.set(titles[0])
-            except Exception:
-                pass
+        if first_figure_tab is not None:
+            fig_tabview.set(first_figure_tab)
 
         # 2. Add Solar Study Cluster (Nested)
         if study_figures:
@@ -6033,16 +6032,15 @@ STATUS: VERIFIED PRODUCTION GRADE
         target.update(source)
 
     def poll_log_file(self):
-        """Zero-I/O optimized poller to monitor aestimo.log"""
+        """Refresh legacy log-size metadata on demand; live output uses QueueStream."""
+        if getattr(self, "_closing", False):
+            return
         try:
-            log_path = "aestimo.log"
-            if os.path.exists(log_path):
-                self._last_log_size = os.path.getsize(log_path)
-        except Exception:
-            pass
-        finally:
-            poll_interval = 1000 if getattr(self, "is_simulating", False) else 3000
-            self.after(poll_interval, self.poll_log_file)
+            self._last_log_size = os.path.getsize("aestimo.log")
+        except FileNotFoundError:
+            self._last_log_size = -1
+        except OSError as error:
+            aestimo.logger.warning("Could not inspect log-file metadata: %s", error)
 
     def add_new_material_dialog(self):
         """Opens a dialog to add a new material entry"""

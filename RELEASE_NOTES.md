@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Remove the unused recurring log-size timer while retaining the manual
+  `poll_log_file` helper and reporting metadata errors. Select the first figure
+  tab actually created when earlier figures are absent; expose selection errors.
 - Track the initial structure-diagram refresh, cancel pending diagram work on
   close, and block refresh requests after shutdown begins. Expose cancellation
   and active-canvas errors instead of silently ignoring them.

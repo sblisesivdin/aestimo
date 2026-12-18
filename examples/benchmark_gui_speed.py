@@ -142,7 +142,7 @@ def benchmark_figure_display(app):
 
 def benchmark_log_poller(app):
     print("\n" + "=" * 65)
-    print(" 4. ZERO-I/O LOG POLLER BENCHMARK")
+    print(" 4. LOG-SIZE METADATA BENCHMARK")
     print("=" * 65)
 
     # Ensure log file exists with some content
