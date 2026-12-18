@@ -1043,28 +1043,43 @@ class AestimoGUI(customtkinter.CTk):
         """Shows (5) or hides (0) the external OS console window on Windows."""
         if sys.platform == "win32":
             try:
-                import ctypes
-                hwnd = ctypes.windll.kernel32.GetConsoleWindow()
-                if hwnd:
-                    ctypes.windll.user32.ShowWindow(hwnd, 5 if visible else 0)
-                    if hasattr(self, 'toggle_console_btn'):
-                        btn_text = "🖥️ Show Outside Console" if not visible else "🖥️ Hide Outside Console"
-                        self.toggle_console_btn.configure(text=btn_text)
-                    return True
-            except Exception:
-                pass
+                import ctypes.wintypes
+                get_console_window = ctypes.windll.kernel32.GetConsoleWindow
+                get_console_window.argtypes = []
+                get_console_window.restype = ctypes.wintypes.HWND
+                hwnd = get_console_window()
+                if not hwnd:
+                    return False
+                show_window = ctypes.windll.user32.ShowWindow
+                show_window.argtypes = [ctypes.wintypes.HWND, ctypes.wintypes.INT]
+                show_window.restype = ctypes.wintypes.BOOL
+                # ShowWindow returns previous visibility; zero is not a failure.
+                show_window(hwnd, 5 if visible else 0)
+            except (AttributeError, OSError) as error:
+                aestimo.logger.warning("Could not change external console visibility: %s", error)
+                return False
+            if hasattr(self, 'toggle_console_btn'):
+                btn_text = "🖥️ Show Outside Console" if not visible else "🖥️ Hide Outside Console"
+                self.toggle_console_btn.configure(text=btn_text)
+            return True
         return False
 
     def is_external_console_visible(self) -> bool:
         """Returns True if the external OS console window is visible."""
         if sys.platform == "win32":
             try:
-                import ctypes
-                hwnd = ctypes.windll.kernel32.GetConsoleWindow()
+                import ctypes.wintypes
+                get_console_window = ctypes.windll.kernel32.GetConsoleWindow
+                get_console_window.argtypes = []
+                get_console_window.restype = ctypes.wintypes.HWND
+                hwnd = get_console_window()
                 if hwnd:
-                    return bool(ctypes.windll.user32.IsWindowVisible(hwnd))
-            except Exception:
-                pass
+                    is_window_visible = ctypes.windll.user32.IsWindowVisible
+                    is_window_visible.argtypes = [ctypes.wintypes.HWND]
+                    is_window_visible.restype = ctypes.wintypes.BOOL
+                    return bool(is_window_visible(hwnd))
+            except (AttributeError, OSError) as error:
+                aestimo.logger.warning("Could not query external console visibility: %s", error)
         return False
 
     def toggle_external_console(self):

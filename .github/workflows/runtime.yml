@@ -49,6 +49,9 @@ jobs:
           python -m pip check
       - name: Check installed CLI, plotting and bundled resources
         run: python tools/check_release_install.py --source .
+      - name: Check Windows console helpers
+        if: runner.os == 'Windows'
+        run: python -m unittest discover -s examples -p 'test_gui_windows_console.py'
       - name: Run example regressions
         if: matrix.regression
         run: python -m unittest discover -s examples -p 'test_*.py'

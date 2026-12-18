@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Declare pointer-sized Win32 console API signatures, retain normal console-free
+  startup, and report unavailable APIs without hiding unexpected errors. Add
+  focused console-helper checks to the Windows compatibility job.
 - Track and cancel the GUI console poll timer on close, prevent duplicate timer
   loops after manual polling, and expose unexpected console errors. Restore
   original streams (including absent streams) and finish cleanup on close errors.
