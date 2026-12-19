@@ -54,14 +54,17 @@ class TestCLIStartup(unittest.TestCase):
                 self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_draw_flag_is_passed_to_the_solver_on_each_invocation(self):
+        # main() adds the input directory and module to the interpreter state.
+        # Restore them so later tests cannot import this deleted temporary input.
         with TemporaryDirectory() as tmp, patch.object(aestimo, 'output_directory', 'output'):
-            source = Path(tmp) / 'cli_startup_input.py'
-            source.write_text('T = 300.0\n', encoding='utf-8')
-            with patch.object(aestimo, 'run_aestimo') as run:
-                self.assertEqual(aestimo.main(['-d', '-i', str(source)]), 0)
-                self.assertTrue(run.call_args.kwargs['drawFigures'])
-                self.assertEqual(aestimo.main(['-i', str(source)]), 0)
-                self.assertFalse(run.call_args.kwargs['drawFigures'])
+            with patch.object(sys, 'path', sys.path.copy()), patch.dict(sys.modules):
+                source = Path(tmp) / 'cli_startup_input.py'
+                source.write_text('T = 300.0\n', encoding='utf-8')
+                with patch.object(aestimo, 'run_aestimo') as run:
+                    self.assertEqual(aestimo.main(['-d', '-i', str(source)]), 0)
+                    self.assertTrue(run.call_args.kwargs['drawFigures'])
+                    self.assertEqual(aestimo.main(['-i', str(source)]), 0)
+                    self.assertFalse(run.call_args.kwargs['drawFigures'])
 
     def test_logger_retargets_and_preserves_application_handlers(self):
         with TemporaryDirectory() as tmp, patch.object(aestimo, 'output_directory', tmp):

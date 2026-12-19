@@ -15,6 +15,7 @@ myst_enable_extensions = ["dollarmath"]
 exclude_patterns = [
     "_build", "Thumbs.db", ".DS_Store",
     "gui-integration-review.md", "releasing.md", "website-migration.md",
+    "code-scanning-triage.md",
 ]
 html_theme = "sphinx_rtd_theme"
 html_title = "Aestimo documentation"

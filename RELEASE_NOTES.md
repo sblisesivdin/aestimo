@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restore the interpreter import path and module cache after the repeated CLI
+  startup test, including any pre-existing module with the temporary input name.
 - Use explicit greater-than assertions in structure-diagram and LED audit tests
   for informative failure messages without changing comparison thresholds.
 - Close the legacy package README handle even when reading fails. Isolate stress

@@ -75,6 +75,10 @@ calculation, plotting and bundled resources without opening a GUI window.
 See [Validation and reference data](validation.md) for interpreting numerical
 and reference comparisons.
 
+Code-scanning findings need separate review alongside runtime checks. The
+[triage record](https://github.com/sblisesivdin/aestimo/blob/master/docs/code-scanning-triage.md)
+documents the CLI import-resolution findings and the limits of their assessment.
+
 ## Build the documentation
 
 ```bash
