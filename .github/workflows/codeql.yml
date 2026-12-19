@@ -116,7 +116,7 @@ jobs:
         )
         print("By severity:", dict(by_severity))
         print("Most frequent rules:", by_rule.most_common(25))
-        print("Highest-priority alerts (number, severity, rule, location):")
+        print("Highest-priority alerts (number, severity, rule, location, message):")
         for alert in sorted(alerts, key=priority)[:50]:
             rule = alert.get("rule") or {}
             loc = ((alert.get("most_recent_instance") or {}).get("location")
@@ -125,6 +125,9 @@ jobs:
                         or rule.get("severity") or "unknown")
             print(f"  #{alert['number']} {severity} {rule.get('id')} "
                   f"{loc.get('path')}:{loc.get('start_line')}")
+            message = ((alert.get("most_recent_instance") or {}).get("message")
+                       or {}).get("text", "")
+            print("    " + " ".join(message.split()))
         # Samples from non-critical quality rules, prioritizing tests/examples.
         for rule_id in ("py/unused-import", "py/repeated-import",
                         "py/unused-local-variable", "py/empty-except"):
