@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use explicit greater-than assertions in structure-diagram and LED audit tests
+  for informative failure messages without changing comparison thresholds.
 - Close the legacy package README handle even when reading fails. Isolate stress
   exports in a temporary directory and close figures on failure; preserve any
   memory tracing already owned by the caller.

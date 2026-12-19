@@ -237,7 +237,8 @@ class TestRepositoryAudit(unittest.TestCase):
         }
         for rec in records:
             self.assertIn(rec["validation_status"], valid_statuses, f"Invalid status in {rec['filename']}")
-            self.assertTrue(len(rec["recommended_usage"]) > 0)
+            self.assertGreater(len(rec["recommended_usage"]), 0,
+                               f"Missing recommended usage for {rec['filename']}")
 
 
 if __name__ == "__main__":

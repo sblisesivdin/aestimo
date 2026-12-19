@@ -50,7 +50,7 @@ class TestStructureDiagram(unittest.TestCase):
         self.assertAlmostEqual(qw_props["thickness"], 8.0)
         self.assertEqual(qw_props["type"], "well")
         self.assertIn("Quantum Well", qw_props["role"])
-        self.assertTrue(qw_props["n_refractive"] > 3.0)
+        self.assertGreater(qw_props["n_refractive"], 3.0)
 
     def test_parse_and_validate_structure_invalid(self):
         """Test consistency checker catches physical discrepancies."""
