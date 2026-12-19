@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Close the legacy package README handle even when reading fails. Isolate stress
+  exports in a temporary directory and close figures on failure; preserve any
+  memory tracing already owned by the caller.
 - Remove the unused recurring log-size timer while retaining the manual
   `poll_log_file` helper and reporting metadata errors. Select the first figure
   tab actually created when earlier figures are absent; expose selection errors.

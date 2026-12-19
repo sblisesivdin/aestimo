@@ -11,6 +11,7 @@ localpath = lambda fname: os.path.abspath(
 )
 
 # load module docstring
-__doc__ = open(localpath("README.md")).read()
+with open(localpath("README.md")) as _readme:
+    __doc__ = _readme.read()
 
 __version__ = aestimo.__version__

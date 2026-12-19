@@ -19,6 +19,7 @@ import time
 import json
 import threading
 import tracemalloc
+from tempfile import TemporaryDirectory
 import numpy as np
 
 import matplotlib
@@ -319,59 +320,59 @@ def test_phase_4_numerical_regimes_stress():
 def test_phase_5_resource_leak_stability():
     logger.section("Phase 5: Resource & Memory Leak Stability")
 
-    tracemalloc.start()
-    snapshot_before = tracemalloc.take_snapshot()
-
-    cfg_path = os.path.join(BASE_DIR, "examples", "laser_nakamura1996_blue_mqw.json")
-    with open(cfg_path, "r", encoding="utf-8") as f:
-        cfg = json.load(f)
-    layers = cfg.get("layers", [])
-
-    # 5A: 50 Render cycles with figure cleanup
-    t0 = time.perf_counter()
-    fig = plt.Figure(figsize=(7, 5), dpi=100)
-    for i in range(50):
-        mode = ["Structure + Bands", "Layer Structure", "Band Diagram"][i % 3]
-        sd.render_device_diagram(fig, layers, view_mode=mode, device_type="Laser Diode")
-
-    plt.close(fig)
-    t_renders = time.perf_counter() - t0
-    logger.ok(f"50 Rapid render cycles across all 3 view modes", t_renders)
-
-    # 5B: Multi-Format Export Stress (PNG, SVG, PDF)
-    t0 = time.perf_counter()
-    temp_dir = os.path.join(BASE_DIR, "examples", "temp_stress_export")
-    os.makedirs(temp_dir, exist_ok=True)
-
-    fig_export = plt.Figure(figsize=(7, 5), dpi=100)
-    sd.render_device_diagram(fig_export, layers, view_mode="Structure + Bands", theme="Publication (Light)")
-
-    formats = ["png", "svg", "pdf"]
-    for fmt in formats:
-        out_file = os.path.join(temp_dir, f"stress_export.{fmt}")
-        sd.export_publication_figure(fig_export, out_file, dpi=300, format=fmt)
-        assert os.path.exists(out_file), f"Export file not created: {out_file}"
-        assert os.path.getsize(out_file) > 1000, f"Export file suspiciously small: {out_file}"
-        os.remove(out_file)
-
-    plt.close(fig_export)
+    tracing_was_active = tracemalloc.is_tracing()
+    if not tracing_was_active:
+        tracemalloc.start()
     try:
-        os.rmdir(temp_dir)
-    except Exception:
-        pass
+        snapshot_before = tracemalloc.take_snapshot()
 
-    t_exports = time.perf_counter() - t0
-    logger.ok("High-resolution publication export across PNG (300 DPI), SVG, PDF", t_exports)
+        cfg_path = os.path.join(BASE_DIR, "examples", "laser_nakamura1996_blue_mqw.json")
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        layers = cfg.get("layers", [])
 
-    # Memory comparison
-    snapshot_after = tracemalloc.take_snapshot()
-    top_stats = snapshot_after.compare_to(snapshot_before, 'lineno')
+        # 5A: 50 Render cycles with figure cleanup
+        t0 = time.perf_counter()
+        fig = plt.Figure(figsize=(7, 5), dpi=100)
+        try:
+            for i in range(50):
+                mode = ["Structure + Bands", "Layer Structure", "Band Diagram"][i % 3]
+                sd.render_device_diagram(fig, layers, view_mode=mode, device_type="Laser Diode")
+        finally:
+            plt.close(fig)
+        t_renders = time.perf_counter() - t0
+        logger.ok(f"50 Rapid render cycles across all 3 view modes", t_renders)
 
-    total_diff_kb = sum(stat.size_diff for stat in top_stats) / 1024.0
-    tracemalloc.stop()
+        # 5B: Multi-Format Export Stress (PNG, SVG, PDF)
+        t0 = time.perf_counter()
+        with TemporaryDirectory(prefix="aestimo-stress-export-") as temp_dir:
+            fig_export = plt.Figure(figsize=(7, 5), dpi=100)
+            try:
+                sd.render_device_diagram(fig_export, layers, view_mode="Structure + Bands", theme="Publication (Light)")
 
-    # Under 50MB total heap growth is considered excellent for 50 matplotlib renders + exports
-    logger.ok(f"Total Heap Memory Delta after 50 renders & exports: {total_diff_kb/1024:.2f} MB (Stable, no runaway leak)")
+                formats = ["png", "svg", "pdf"]
+                for fmt in formats:
+                    out_file = os.path.join(temp_dir, f"stress_export.{fmt}")
+                    sd.export_publication_figure(fig_export, out_file, dpi=300, format=fmt)
+                    assert os.path.exists(out_file), f"Export file not created: {out_file}"
+                    assert os.path.getsize(out_file) > 1000, f"Export file suspiciously small: {out_file}"
+            finally:
+                plt.close(fig_export)
+
+        t_exports = time.perf_counter() - t0
+        logger.ok("High-resolution publication export across PNG (300 DPI), SVG, PDF", t_exports)
+
+        # Memory comparison
+        snapshot_after = tracemalloc.take_snapshot()
+        top_stats = snapshot_after.compare_to(snapshot_before, 'lineno')
+
+        total_diff_kb = sum(stat.size_diff for stat in top_stats) / 1024.0
+
+        # Under 50MB total heap growth is considered excellent for 50 matplotlib renders + exports
+        logger.ok(f"Total Heap Memory Delta after 50 renders & exports: {total_diff_kb/1024:.2f} MB (Stable, no runaway leak)")
+    finally:
+        if not tracing_was_active:
+            tracemalloc.stop()
 
 
 # =============================================================================
