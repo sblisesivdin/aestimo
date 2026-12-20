@@ -50,13 +50,14 @@ class TestGUIResources(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             target = prepare_gui_examples(Path(temporary) / 'examples')
             name = 'qw_dingle1975_energy_vs_width.csv'
-            expected = str(target / 'experimental_data' / name)
+            # Windows temporary paths may use 8.3 aliases; normalize both sides.
+            expected = (target / 'experimental_data' / name).resolve()
             previous = Path.cwd()
             try:
                 os.chdir(temporary)
                 for reference in (name, 'experimental_data/' + name,
                                   'examples/experimental_data/' + name):
-                    self.assertEqual(str(Path(resolve_gui_reference(reference, target)).resolve()), expected)
+                    self.assertEqual(Path(resolve_gui_reference(reference, target)).resolve(), expected)
                 self.assertEqual(resolve_gui_reference('missing.csv', target), 'missing.csv')
             finally:
                 os.chdir(previous)
