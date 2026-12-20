@@ -69,3 +69,111 @@ class TestGUIResources(unittest.TestCase):
             path.parent.mkdir()
             path.write_text('custom data')
             self.assertEqual(resolve_gui_reference(path, target), str(path))
+
+
+class TestGUIResourceCopyFailures(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        self.bundled = root / 'bundled'
+        self.bundled.mkdir()
+        self.source = self.bundled / 'preset.json'
+        self.source.write_bytes(b'{"T": 300}\n')
+        self.destination = root / 'workspace'
+        self.target = self.destination / self.source.name
+        bundled = patch('aeslibs.gui_resources.bundled_examples_directory',
+                        return_value=self.bundled)
+        bundled.start()
+        self.addCleanup(bundled.stop)
+
+    def assert_copy_retries_after_failure(self):
+        self.assertFalse(self.target.exists())
+        self.assertEqual(prepare_gui_examples(self.destination), self.destination)
+        self.assertEqual(self.target.read_bytes(), self.source.read_bytes())
+
+    def test_concurrent_destination_creation_preserves_the_other_file(self):
+        original_open = Path.open
+
+        def create_before_exclusive_open(path, mode='r', *args, **kwargs):
+            if path == self.target and mode == 'xb':
+                with original_open(path, 'wb') as other:
+                    other.write(b'created by another launch')
+            return original_open(path, mode, *args, **kwargs)
+
+        with patch.object(Path, 'open', create_before_exclusive_open):
+            with patch('aeslibs.gui_resources.shutil.copyfileobj') as copy:
+                self.assertEqual(prepare_gui_examples(self.destination), self.destination)
+                copy.assert_not_called()
+        self.assertEqual(self.target.read_bytes(), b'created by another launch')
+
+    def test_source_open_file_exists_error_propagates_and_allows_retry(self):
+        original_open = Path.open
+        failure = FileExistsError('source read failed')
+
+        def fail_source_read(path, mode='r', *args, **kwargs):
+            if path == self.source and mode == 'rb':
+                raise failure
+            return original_open(path, mode, *args, **kwargs)
+
+        with patch.object(Path, 'open', fail_source_read):
+            with self.assertRaises(FileExistsError) as caught:
+                prepare_gui_examples(self.destination)
+        self.assertIs(caught.exception, failure)
+        self.assert_copy_retries_after_failure()
+
+    def test_partial_copy_file_exists_error_propagates_and_allows_retry(self):
+        failure = FileExistsError('copy failed')
+
+        def fail_after_partial_write(source, destination):
+            destination.write(b'partial')
+            raise failure
+
+        with patch('aeslibs.gui_resources.shutil.copyfileobj',
+                   side_effect=fail_after_partial_write):
+            with self.assertRaises(FileExistsError) as caught:
+                prepare_gui_examples(self.destination)
+        self.assertIs(caught.exception, failure)
+        self.assert_copy_retries_after_failure()
+
+    def test_destination_close_file_exists_error_propagates_and_allows_retry(self):
+        original_open = Path.open
+        failure = FileExistsError('destination close failed')
+
+        class FailedClose:
+            def __init__(self, stream):
+                self.stream = stream
+
+            def __enter__(self):
+                return self.stream.__enter__()
+
+            def __exit__(self, *exc):
+                self.stream.__exit__(*exc)
+                raise failure
+
+        def fail_destination_close(path, mode='r', *args, **kwargs):
+            stream = original_open(path, mode, *args, **kwargs)
+            return FailedClose(stream) if path == self.target and mode == 'xb' else stream
+
+        with patch.object(Path, 'open', fail_destination_close):
+            with self.assertRaises(FileExistsError) as caught:
+                prepare_gui_examples(self.destination)
+        self.assertIs(caught.exception, failure)
+        self.assert_copy_retries_after_failure()
+
+    def test_interrupt_during_copy_propagates_and_removes_partial_file(self):
+        for exception in (KeyboardInterrupt, SystemExit):
+            with self.subTest(exception=exception):
+                failure = exception('copy interrupted')
+
+                def interrupt_copy(source, destination):
+                    destination.write(b'partial')
+                    raise failure
+
+                with patch('aeslibs.gui_resources.shutil.copyfileobj',
+                           side_effect=interrupt_copy):
+                    with self.assertRaises(exception) as caught:
+                        prepare_gui_examples(self.destination)
+                self.assertIs(caught.exception, failure)
+                self.assertFalse(self.target.exists())
+        self.assert_copy_retries_after_failure()

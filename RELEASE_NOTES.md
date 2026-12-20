@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Limit the GUI preset-copy `FileExistsError` handler to exclusive destination
+  creation. Propagate read, copy and close failures, remove incomplete copies,
+  and preserve files created by another launch.
 - Restore the interpreter import path and module cache after the repeated CLI
   startup test, including any pre-existing module with the temporary input name.
 - Use explicit greater-than assertions in structure-diagram and LED audit tests

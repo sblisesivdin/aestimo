@@ -52,6 +52,9 @@ jobs:
       - name: Check Windows console helpers
         if: runner.os == 'Windows'
         run: python -m unittest discover -s examples -p 'test_gui_windows_console.py'
+      - name: Check Windows GUI resource copying
+        if: runner.os == 'Windows'
+        run: python -m unittest discover -s examples -p 'test_gui_resources.py'
       - name: Run example regressions
         if: matrix.regression
         run: python -m unittest discover -s examples -p 'test_*.py'

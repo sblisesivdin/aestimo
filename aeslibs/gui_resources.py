@@ -34,20 +34,21 @@ def prepare_gui_examples(destination=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             if not target.exists():
                 # Exclusive creation prevents overwriting files even on a second launch.
-                created = False
+                try:
+                    out = target.open('xb')
+                except FileExistsError:
+                    # Another launch created the destination after exists().
+                    continue
                 completed = False
                 try:
-                    with target.open('xb') as out:
-                        created = True
+                    with out:
                         with item.open('rb') as source_file:
                             shutil.copyfileobj(source_file, out)
                     completed = True
-                except FileExistsError:
-                    pass
                 finally:
                     # A failed copy must not leave an incomplete preset that
                     # prevents a clean copy on the next launch.
-                    if created and not completed:
+                    if not completed:
                         target.unlink(missing_ok=True)
     return destination
 
