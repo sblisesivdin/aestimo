@@ -1527,7 +1527,6 @@ def Continuity2(n, p, mun, mup, fi, Vt, Ldi, n_max, dx, TAUN0, TAUP0, ni, G_opti
     an = np.zeros(n_max)
     betan = np.zeros(n_max)
     betap = np.zeros(n_max)
-    fnp = np.zeros(n_max)
     dx_m = dx             # dx is already in meters
     mun_s = mun * 1e-4    # Convert cm2/Vs to m2/Vs
     mup_s = mup * 1e-4    # Convert cm2/Vs to m2/Vs
@@ -2433,8 +2432,6 @@ def Poisson_non_equi3(
     d = np.zeros(n_max)
     delta = np.zeros(n_max)
     fi_out = fi
-    fi_stat30 = np.zeros(n_max)
-    fi_stat30 = fi_stat3
     dop_out = dop / ni
     Ppz_Psp_out = Ppz_Psp / ni
     pol_surf_char_out = pol_surf_char / ni
@@ -2467,7 +2464,6 @@ def Poisson_non_equi3(
             n,
             p,
         )
-    # n,p,fi_non,EF =equi_np_fi31(g,fi_stat30,n,p,fitotc,fitot,Nc,Nv,fi_e,fi_h,iteration,fi_out,Vt,wfh_general,wfe_general,model,E_state_general,E_statec_general,meff_state_general,meff_statec_general,dop,Ppz_Psp,n_max,ni)
     for i in range(1, n_max - 1):
         a[i] = Ldi2[i] / (dx2)
         c[i] = Ldi2[i] / (dx2)
@@ -2509,7 +2505,6 @@ def Poisson_non_equi3(
     # Test convergence and start the loop if necessary else increase
     # the applied potential
     print("delta_max= ", delta_max)
-    # print(fi_stat30)
     if delta_max < delta_acc:
         flag_conv_2 = False
     else:
@@ -2544,7 +2539,6 @@ def Poisson_non_equi3(
                 n,
                 p,
             )
-        # n,p,fi_non,EF =equi_np_fi31(g,fi_stat30,n,p,fitotc,fitot,Nc,Nv,fi_e,fi_h,iteration,fi_out,Vt,wfh_general,wfe_general,model,E_state_general,E_statec_general,meff_state_general,meff_statec_general,dop,Ppz_Psp,n_max,ni)
         for i in range(1, n_max - 1):
             b[i] = -(2 * Ldi2[i] / (dx2) + n[i] + p[i])
             f[i] = (

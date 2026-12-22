@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused drift-diffusion scratch buffers and a local potential alias;
+  retain solver equations, boundary conditions and convergence checks.
 - Avoid allocating unused scratch arrays during structure preparation; retain
   the model's material, doping and quantum-region arrays.
 - Remove unused local clipping limits and disabled clipping comments from the

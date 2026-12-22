@@ -3444,7 +3444,6 @@ def Poisson_Schrodinger_DD(result, model):
     E_F_general = np.zeros(model.N_wells_virtual)
     sigma_general = np.zeros(n_max)
     F_general = np.zeros(n_max)
-    Vnew_general = np.zeros(n_max)
     # fi = np.zeros(n_max)
     # Setup the doping
     Ntotal = sum(dop)  # calculating total doping density m-3
