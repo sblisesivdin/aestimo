@@ -3934,7 +3934,6 @@ def Poisson_Schrodinger_DD_test(result, model):
     E_F_general = np.zeros(model.N_wells_virtual)
     sigma_general = np.zeros(n_max)
     F_general = np.zeros(n_max)
-    Vnew_general = np.zeros(n_max)
     # fi = np.zeros(n_max)
     # Setup the doping
     Ntotal = sum(dop)  # calculating total doping density m-3
@@ -3972,7 +3971,6 @@ def Poisson_Schrodinger_DD_test(result, model):
         )
     Nc = 2 * (2 * pi * cb_meff * kb * T / hbark ** 2) ** (3 / 2)
     Nv = 2 * (2 * pi * vb_meff * kb * T / hbark ** 2) ** (3 / 2)
-    Half_Eg = np.zeros(n_max)
     for i in range(n_max):
         val_ni = sqrt( Nc[i] * Nv[i] * exp(-(fi_e[i] - fi_h[i]) / (kb * T)) )
         ni[i] = max(val_ni, 1e18)  # Consistent ni_ref scaling
@@ -3996,8 +3994,6 @@ def Poisson_Schrodinger_DD_test(result, model):
     xaxis = np.arange(0, n_max) * dx  # metres
     mup = np.zeros(n_max)
     mun = np.zeros(n_max)
-    n_q = np.zeros(n_max)
-    p_q = np.zeros(n_max)
     fi_n = np.zeros(n_max)
     fi_p = np.zeros(n_max)
     EF = 0.0

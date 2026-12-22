@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Remove unused drift-diffusion scratch buffers, including the unused Mode 9
-  current matrix, and a local potential alias; retain solver equations,
-  boundary conditions and convergence checks.
+- Remove unused drift-diffusion scratch buffers in Modes 8 and 9, including the
+  unused Mode 9 current matrix, and a local potential alias; retain solver
+  equations, boundary conditions and convergence checks.
 - Avoid allocating unused scratch arrays during structure preparation; retain
   the model's material, doping and quantum-region arrays.
 - Remove unused local clipping limits and disabled clipping comments from the
