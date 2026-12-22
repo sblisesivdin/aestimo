@@ -4410,7 +4410,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
     E_F_general = np.zeros(model.N_wells_virtual)
     sigma_general = np.zeros(n_max)
     F_general = np.zeros(n_max)
-    Vnew_general = np.zeros(n_max)
     # fi = np.zeros(n_max)
     # Setup the doping
     Ntotal = sum(dop)  # calculating total doping density m-3
@@ -4423,7 +4422,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
     # s
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
-    Ldi = np.zeros(n_max)
     Nc = np.zeros(n_max)
     Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
@@ -4465,17 +4463,12 @@ def Poisson_Schrodinger_DD_test_2(result, model):
     xaxis = np.arange(0, n_max) * dx  # metres
     mup = np.zeros(n_max)
     mun = np.zeros(n_max)
-    n_q = np.zeros(n_max)
-    p_q = np.zeros(n_max)
-    fi_n = np.zeros(n_max)
-    fi_p = np.zeros(n_max)
     EF = 0.0
     Total_Steps = int((vmax - vmin) / Each_Step) + 1
     vindex = 0
     Va_t = np.zeros(Total_Steps)
 
     Jtotal = np.zeros((Total_Steps, n_max))
-    J_Tunnling= np.zeros((Total_Steps, n_max))
     ###############################################################
     len_ = xaxis[n_max - 1]  # xaxis is already in meters
 
