@@ -300,7 +300,6 @@ class Structure:
         eps = np.zeros(n_max)  # dielectric constant
         dop = np.zeros(n_max)  # doping
         pol_surf_char = np.zeros(n_max)
-        N_wells_real = 0
         N_wells_real2 = 0
         N_layers_real2 = 0
         N_wells_real0 = self.N_wells_real0
@@ -1858,8 +1857,6 @@ def calc_Vxc(sigma, eps, cb_meff, model):
     )  # simplified constant factor for expression.
     #
     Vxc = -A * nz_3 / eps * (1.0 + 0.0545 * r_s * np.log(1.0 + 11.4 / r_s))
-    ionization_efficiency = 1.0  # Fraction of p-type dopants that are active
-    use_newton_solver = False # Toggle fully-coupled Newton solver
     return Vxc
 
 
@@ -2507,8 +2504,6 @@ def Poisson_Schrodinger(model):
     ns2 = np.linalg.norm(Ppz_Psp, np.inf)
     ns = max(ns1, ns2)
 
-    offset0 = 0.0
-    offset1 = 0.0
     for i in range(n_max):
         ni[i] = sqrt(
             Nc[i] * Nv[i] * exp(-(fi_e[i] - fi_h[i]) / (kb * T))
@@ -3079,8 +3074,6 @@ def Poisson_Schrodinger_new(model):
 
     idata = data()
     odata = data()
-    toll = 1e-3
-    maxit = 10
     ptoll = 1e-10
     pmaxit = 30
     verbose = 0
@@ -4005,8 +3998,6 @@ def Poisson_Schrodinger_DD_test(result, model):
     # STARTING SELF CONSISTENT LOOP
     time2 = time.time()  # timing audit
     iteration = 1  # iteration counter
-    previousE0 = 0  # (meV) energy of zeroth state for previous iteration(for testing convergence)
-    previousfi0 = 0  # (meV) energy of  for previous iteration(for testing convergence)
     fitot = fi_h  # + Vapp #For initial iteration sum bandstructure and applied field
     fitotc = fi_e  # + Vapp
     Total_Steps = int(((vmax - vmin) ) / (Each_Step))+1
@@ -4711,7 +4702,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
             
             Rs_val = getattr(model, 'Rs', 0.0)
             initial_V_bc = idata.V[n_max-1] 
-            rs_converged = False
             
             Device_Area = getattr(model, 'device_area_m2', 1e-8) 
             rs_iters = 200 if Rs_val > 1e-6 else 1
@@ -4736,7 +4726,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
                 
                 if Rs_val <= 1e-6:
                     best_odata = odata
-                    rs_converged = True
                     break
                 
                 # Manual current calculation for Rs adjustment
@@ -4772,7 +4761,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
                     best_odata = copy.deepcopy(odata)
                 
                 if diff < 1e-4:
-                    rs_converged = True
                     break
                     
                 # Damping with clipping

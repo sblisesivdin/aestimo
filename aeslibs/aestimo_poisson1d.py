@@ -1969,7 +1969,6 @@ def Poisson_non_equi2(
     fi_out = fi.copy()  # Use current potential as base
     dx2 = dx * dx
     Ldi2 = Ldi * Ldi
-    delta_acc = 1.0e-4
 
     for i in range(1, n_max - 1):
         a[i] = Ldi2[i] / dx2

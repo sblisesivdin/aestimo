@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unread constant-valued local assignments in solver routines while
+  retaining numerical expressions, solver calls and control flow.
 - Limit the GUI preset-copy `FileExistsError` handler to exclusive destination
   creation. Propagate read, copy and close failures, remove incomplete copies,
   and preserve files created by another launch.
