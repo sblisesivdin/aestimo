@@ -252,18 +252,13 @@ class Structure:
         alloy_property_4 = self.alloy_property_4
         cb_meff = np.zeros(n_max)  # conduction band effective mass
         cb_meff_alpha = np.zeros(n_max)  # non-parabolicity constant.
-        m_hh = np.zeros(n_max)
-        m_lh = np.zeros(n_max)
-        m_so = np.zeros(n_max)
         # Elastic constants C11,C12
         C12 = np.zeros(n_max)
         C11 = np.zeros(n_max)
         # Elastic constants Wurtzite C13,C33
         C13 = np.zeros(n_max)
         C33 = np.zeros(n_max)
-        C44 = np.zeros(n_max)
-        # Spontaneous and Piezoelectric Polarizations constants D15,D13,D33 and Psp
-        D15 = np.zeros(n_max)
+        # Spontaneous and piezoelectric polarization constants D31, D33 and Psp
         D31 = np.zeros(n_max)
         D33 = np.zeros(n_max)
         Psp = np.zeros(n_max)
@@ -311,7 +306,6 @@ class Structure:
         Well_boundary2 = np.zeros((N_wells_virtual, 2), dtype=int)
         barrier_boundary = np.zeros((N_wells_virtual + 1, 2), dtype=int)
         layer_boundary = np.zeros((N_layers_virtual, 2), dtype=int)
-        n_max_general = np.zeros(N_wells_virtual, dtype=int)
         Well_boundary[N_wells_virtual - 1, 0] = n_max - 1
         Well_boundary[N_wells_virtual - 1, 1] = n_max - 1
         Well_boundary2[N_wells_virtual - 1, 0] = n_max - 1
@@ -1268,7 +1262,6 @@ class Structure:
             Well_boundary2 = np.zeros((N_wells_virtual, 2), dtype=int)
             barrier_boundary = np.zeros((N_wells_virtual + 1, 2), dtype=int)
             layer_boundary = np.zeros((N_layers_virtual, 2), dtype=int)
-            n_max_general = np.zeros(N_wells_virtual, dtype=int)
             Well_boundary[N_wells_virtual - 1, 0] = n_max - 1
             Well_boundary[N_wells_virtual - 1, 1] = n_max - 1
             Well_boundary2[N_wells_virtual - 1, 0] = n_max - 1

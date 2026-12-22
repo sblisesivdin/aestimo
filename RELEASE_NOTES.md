@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Avoid allocating unused scratch arrays during structure preparation; retain
+  the model's material, doping and quantum-region arrays.
 - Remove unused local clipping limits and disabled clipping comments from the
   carrier-statistics conversion helpers; retain their existing formulas.
 - Remove unread constant-valued local assignments in solver routines while
