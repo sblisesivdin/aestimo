@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove unused local clipping limits and disabled clipping comments from the
+  carrier-statistics conversion helpers; retain their existing formulas.
 - Remove unread constant-valued local assignments in solver routines while
   retaining numerical expressions, solver calls and control flow.
 - Limit the GUI preset-copy `FileExistsError` handler to exclusive destination

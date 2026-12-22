@@ -19,9 +19,7 @@ def DDGphin2n (V,phin,n):
     ##
     ## @end deftypefn
     """
-    nmin = 0
     n=  np.exp ((V-phin))
-    #n = n * (n>nmin) + nmin * (n<=nmin)
     return n
 
 def DDGphip2p (V,phip,p):
@@ -35,10 +33,7 @@ def DDGphip2p (V,phip,p):
     ##
     ## @end deftypefn
     """
-    ## Load constants
-    pmin = 0
     p=  np.exp ((phip-V))
-    #p = p * (p>pmin) + pmin * (p<=pmin) 
     return p
 
 def DDGn2phin (V,n):
@@ -71,9 +66,6 @@ def DDGn2phin (V,n):
     ##
     ## @end deftypefn
     """
-    ## Load constants
-    nmin = 0
-    #n    = n * (n>nmin) + nmin * (n<=nmin)
     phin = V - np.log(abs(n))
     
     return phin
@@ -108,9 +100,6 @@ def DDGp2phip (V,p):
     ##
     ## @end deftypefn
     """
-    ## Load constants
-    pmin = 0
-    #p    = p * (p>pmin) + pmin * (p<=pmin)
     phip = V + np.log(abs(p)) 
       
     return phip
