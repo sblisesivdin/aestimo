@@ -116,9 +116,6 @@ def Poisson_equi2(
     surface,
     fi_stat,
 ):
-    fi_out = np.zeros(n_max)
-    dop_out = np.zeros(n_max)
-    Ppz_Psp_out = np.zeros(n_max)
     d = np.zeros(n_max)
     v = np.zeros(n_max)
     f = np.zeros(n_max)
@@ -137,7 +134,6 @@ def Poisson_equi2(
     if iteration == iteration0:
         # Determination of the Fermi Level
         EF = 0.0
-        fi_out = np.zeros(n_max)
         n, p, fi_out = equi_np_fi(
             iteration, dop, Ppz_Psp, n_max, ni, model, Vt, surface
         )
@@ -856,8 +852,6 @@ def Ber3(x):
 
 
 def Poisson_equi1(dx, dop, fi, n_max):
-    fi_out = np.zeros(n_max)
-    dop_out = np.zeros(n_max)
     d = np.zeros(n_max)
     v = np.zeros(n_max)
     f = np.zeros(n_max)

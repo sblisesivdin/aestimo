@@ -7,6 +7,8 @@
   equations, boundary conditions and convergence checks.
 - Avoid zero-initializing `Nc` and `Nv` before replacing them with their computed
   values; retain the density-of-states formulas.
+- Avoid redundant zero-array initialization in equilibrium Poisson helpers;
+  retain input-array aliasing, boundary conditions and iterative updates.
 - Avoid allocating unused scratch arrays during structure preparation; retain
   the model's material, doping and quantum-region arrays.
 - Remove unused local clipping limits and disabled clipping comments from the
