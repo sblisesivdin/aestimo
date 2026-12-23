@@ -2480,8 +2480,6 @@ def Poisson_Schrodinger(model):
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
     Ldi = np.zeros(n_max)
-    Nc = np.zeros(n_max)
-    Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
     ni = np.zeros(n_max)
     n = np.zeros(n_max)
@@ -2984,8 +2982,6 @@ def Poisson_Schrodinger_new(model):
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
     Ldi = np.zeros(n_max)
-    Nc = np.zeros(n_max)
-    Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
     ni = np.zeros(n_max)
     n = np.zeros(n_max)
@@ -3457,8 +3453,6 @@ def Poisson_Schrodinger_DD(result, model):
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
     Ldi = np.zeros(n_max)
-    Nc = np.zeros(n_max)
-    Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
     ni = np.zeros(n_max)
     ni_phys = np.zeros(n_max)
@@ -3947,8 +3941,6 @@ def Poisson_Schrodinger_DD_test(result, model):
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
     Ldi = np.zeros(n_max)
-    Nc = np.zeros(n_max)
-    Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
     ni = np.zeros(n_max)
     hbark = hbar * 2 * pi
@@ -4418,8 +4410,6 @@ def Poisson_Schrodinger_DD_test_2(result, model):
     # s
     # setting up Ldi and Ld p and n
     Ld_n_p = np.zeros(n_max)
-    Nc = np.zeros(n_max)
-    Nv = np.zeros(n_max)
     vb_meff = np.zeros(n_max)
     ni = np.zeros(n_max)
     hbark = hbar * 2 * pi
