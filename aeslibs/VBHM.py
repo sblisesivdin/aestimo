@@ -326,7 +326,6 @@ def VBMAT_V_2(B2,fi_h,RATIO,i_1,I1,UNIM):
  
 def VBMAT_V_old(B2,fi_h,RATIO,n_max,UNIM):
     HUPMAT4=np.zeros((n_max*3, n_max*3))
-    tmp1=np.zeros(n_max)
     tmp1=fi_h
     tmp1=np.resize(tmp1,n_max+2)    
     tmp=RATIO*(-tmp1)
@@ -380,8 +379,6 @@ def CBMAT_V(BC,fi,RATIO,n_max,UNIM):
 
 def CBMAT_V_old(BC,fi,RATIO,n_max,UNIM):
     HUPMAT7=np.zeros((n_max, n_max))
-    tmp1=np.zeros(n_max)
-    tmp=np.zeros(n_max+2)
     tmp1=fi
     tmp1=np.resize(tmp1,n_max+2)
     tmp=RATIO*(tmp1)

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Avoid three overwritten scratch-array allocations in the legacy band-potential
+  matrix helpers; retain their matrix assembly and input handling.
 - Remove unused drift-diffusion scratch buffers in Modes 8 and 9, including the
   unused Mode 9 current matrix, and a local potential alias; retain solver
   equations, boundary conditions and convergence checks.
