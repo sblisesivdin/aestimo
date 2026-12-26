@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Avoid seven overwritten zero-array allocations in `Poisson_non_equi2` and
+  `Poisson_non_equi3`; retain potential copying or aliasing, quantum outputs,
+  damping and convergence checks.
 - Remove redundant zero-array and scalar initialization in `Poisson_non_equi1`;
   retain the potential update, input-array aliasing and convergence check.
 - Avoid three overwritten scratch-array allocations in the legacy band-potential

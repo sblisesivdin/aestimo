@@ -1950,8 +1950,6 @@ def Poisson_non_equi2(
     c = np.zeros(n_max)
     b = np.zeros(n_max)
     a = np.zeros(n_max)
-    delta = np.zeros(n_max)
-    fi_out = np.zeros(n_max)
     dop_out = dop / ni
     Ppz_Psp_out = Ppz_Psp / ni
     fi_out = fi.copy()  # Use current potential as base
@@ -2414,11 +2412,6 @@ def Poisson_non_equi3(
     p_q = np.zeros(n_max)
     fi_n = np.zeros(n_max)
     fi_p = np.zeros(n_max)
-    delta = np.zeros(n_max)
-    fi_out = np.zeros(n_max)
-    dop_out = np.zeros(n_max)
-    Ppz_Psp_out = np.zeros(n_max)
-    d = np.zeros(n_max)
     delta = np.zeros(n_max)
     fi_out = fi
     dop_out = dop / ni
