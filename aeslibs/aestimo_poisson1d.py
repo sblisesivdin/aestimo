@@ -1085,10 +1085,6 @@ def Poisson_non_equi1(n, p, dop, n_max, dx, fi, flag_conv_2):
     b = np.zeros(n_max)
     a = np.zeros(n_max)
     delta = np.zeros(n_max)
-    fi_out = np.zeros(n_max)
-    dop_out = np.zeros(n_max)
-    d = np.zeros(n_max)
-    delta = np.zeros(n_max)
     fi_out = fi
     dop_out = dop
     dx2 = dx * dx
@@ -1124,7 +1120,6 @@ def Poisson_non_equi1(n, p, dop, n_max, dx, fi, flag_conv_2):
         temp = (v[i] - c[i] * fi_out[i + 1]) / d[i]
         delta[i] = temp - fi_out[i]
         fi_out[i] = temp
-    delta_max = 0
     delta_max = max(abs(delta[:]))
     # Test convergence and start the loop if necessary else increase
     # the applied potential

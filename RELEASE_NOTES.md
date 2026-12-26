@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove redundant zero-array and scalar initialization in `Poisson_non_equi1`;
+  retain the potential update, input-array aliasing and convergence check.
 - Avoid three overwritten scratch-array allocations in the legacy band-potential
   matrix helpers; retain their matrix assembly and input handling.
 - Remove unused drift-diffusion scratch buffers in Modes 8 and 9, including the
