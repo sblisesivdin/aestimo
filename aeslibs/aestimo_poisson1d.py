@@ -260,9 +260,6 @@ def Poisson_equi_non_2(
     surface,
     fi_stat,
 ):
-    fi_out = np.zeros(n_max)
-    dop_out = np.zeros(n_max)
-    Ppz_Psp_out = np.zeros(n_max)
     d = np.zeros(n_max)
     v = np.zeros(n_max)
     f = np.zeros(n_max)
@@ -277,8 +274,6 @@ def Poisson_equi_non_2(
     dx2 = dx * dx
     Ldi2 = Ldi * Ldi
     if config.predic_correc:  # (check high concentrations)
-        n = np.zeros(n_max)
-        p = np.zeros(n_max)
         n, p, fi_non, EF = equi_np_fi3(
             fi_out,
             wfh_general,
@@ -363,8 +358,6 @@ def Poisson_equi_non_2(
             flag_conv = False
         else:
             if config.predic_correc:
-                n = np.zeros(n_max)
-                p = np.zeros(n_max)
                 n, p, fi_non, EF = equi_np_fi3(
                     fi_out,
                     wfh_general,

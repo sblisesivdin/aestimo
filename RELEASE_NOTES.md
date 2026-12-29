@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Avoid seven overwritten zero-array allocations in `Poisson_equi_non_2`;
+  retain carrier-helper calls, potential aliasing and iterative updates.
 - Avoid seven overwritten zero-array allocations in `Poisson_non_equi2` and
   `Poisson_non_equi3`; retain potential copying or aliasing, quantum outputs,
   damping and convergence checks.
