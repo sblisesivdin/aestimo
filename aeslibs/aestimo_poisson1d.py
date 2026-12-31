@@ -524,10 +524,8 @@ def equi_np_fi2(
     n_max,
     ni,
 ):  # use
-    n = np.zeros(n_max)
     n_cl = np.zeros(n_max)
     n_qw = np.zeros(n_max)
-    p = np.zeros(n_max)
     p_cl = np.zeros(n_max)
     p_qw = np.zeros(n_max)
     Ef_Ec = np.zeros(n_max)
@@ -661,10 +659,8 @@ def equi_np_fi4(
     n_max,
     ni,
 ):  # use
-    n = np.zeros(n_max)
     n_cl = np.zeros(n_max)
     n_qw = np.zeros(n_max)
-    p = np.zeros(n_max)
     p_cl = np.zeros(n_max)
     p_qw = np.zeros(n_max)
     Ef_Ec = np.zeros(n_max)

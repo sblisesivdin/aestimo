@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Avoid four overwritten carrier-array allocations in `equi_np_fi2` and
+  `equi_np_fi4`; retain classical and quantum carrier-density calculations.
 - Avoid seven overwritten zero-array allocations in `Poisson_equi_non_2`;
   retain carrier-helper calls, potential aliasing and iterative updates.
 - Avoid seven overwritten zero-array allocations in `Poisson_non_equi2` and
