@@ -1208,13 +1208,6 @@ def Write_results_equi1(dEc, Vt, q, ni, n, p, dop, dx, Ldi, fi, n_max):
     fi[0]=fi[1]
     fi[n_max-1] = fi[n_max-2] 
     """
-    Ec_result = np.zeros(n_max)
-    ro_result = np.zeros(n_max)
-    el_field1_result = np.zeros(n_max)
-    el_field2_result = np.zeros(n_max)
-    nf_result = np.zeros(n_max)
-    pf_result = np.zeros(n_max)
-    fi_result = np.zeros(n_max)
     Ec_result = Ec[0:n_max]
     ro_result = ro[0:n_max]
     el_field1_result = el_field1[0:n_max]
@@ -1264,14 +1257,6 @@ def Write_results_equi2(ns, fitotc, fitot, Vt, q, ni, n, p, dop, dx, Ldi, fi, n_
 
     fi[0] = fi[1]
     fi[n_max - 1] = fi[n_max - 2]
-    Ec_result = np.zeros(n_max)
-    Ev_result = np.zeros(n_max)
-    ro_result = np.zeros(n_max)
-    el_field1_result = np.zeros(n_max)
-    el_field2_result = np.zeros(n_max)
-    nf_result = np.zeros(n_max)
-    pf_result = np.zeros(n_max)
-    fi_result = np.zeros(n_max)
     Ec_result = Ec[0:n_max]
     Ev_result = Ev[0:n_max]
     ro_result = ro[0:n_max]

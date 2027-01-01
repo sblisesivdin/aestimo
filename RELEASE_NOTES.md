@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Avoid 15 overwritten result-array allocations in `Write_results_equi1` and
+  `Write_results_equi2`; retain output values, boundary updates and array views.
 - Avoid four overwritten carrier-array allocations in `equi_np_fi2` and
   `equi_np_fi4`; retain classical and quantum carrier-density calculations.
 - Avoid seven overwritten zero-array allocations in `Poisson_equi_non_2`;
